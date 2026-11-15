@@ -212,7 +212,8 @@ bash ~/Desktop/Bioinformatics/data/chip_seq_abf3/agent/setup.sh
 The script copies the files below into the working directory and downloads
 the reads, the genome and the annotation from
 [Zenodo](https://zenodo.org/records/23984926) into `data/`, checking each file
-with `md5sum`. It must end with `Setup finished`. If the download fails, run
+with `md5sum` (about 4 minutes in the lab). It must end with
+`Setup finished`. If the download fails, run
 the script again: complete files are skipped, and files you have edited
 (`plan.md`, `sample_table.*`, ...) are never overwritten.
 
@@ -262,11 +263,12 @@ terminal (or run `source ~/.bashrc`) and check that it works:
 
 ```bash
 opencode --version
-opencode models | grep free
+opencode models | grep 'pickle\|free'
 ```
 
-The second command lists the free models (e.g. `opencode/big-pickle`). They
-need no account and no API key.
+The second command lists the free models (`opencode/big-pickle` and models
+ending with `-free`). They need no account and no API key. The list changes
+from time to time.
 
 - `opencode: command not found` - the new `PATH` is not active yet; open a
   new terminal, or run `export PATH=~/.opencode/bin:$PATH`.
@@ -396,8 +398,8 @@ check the plan, then let it run.
 | `/new` | start a new conversation (`AGENTS.md` is read again) |
 | `/export` | open the conversation as Markdown in a text editor - save it as `conversation.md` |
 
-The keys are for opencode 2.x. Older versions switch agents with `Tab`; if
-a key does not work, type `/help`.
+`Shift+Tab` works in opencode 1.x (installed by the script above, where
+`Tab` also switches) and in 2.x. If a key does not work, type `/help`.
 
 Warm-up (in the **build** agent):
 
