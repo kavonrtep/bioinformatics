@@ -192,6 +192,12 @@ Do this part yourself, without the agent, **before the practical** - the
 download (1.9 GB) and the conda environment take a while. Update the course
 repository first (`cd ~/Desktop/Bioinformatics && git pull`).
 
+> **Note - course VPS:** on your course VPS the teacher has already done
+> steps 1-4 (working directory with the data, conda environment, opencode).
+> Do not install anything again - only **check** it, as shown in the note
+> under each step, then continue with step 5. On your own computer, do all
+> the steps.
+
 ### 1. Create the working directory
 
 ```bash
@@ -235,6 +241,11 @@ the script again: complete files are skipped, and files you have edited
   for DiffBind and DESeq2; `precomputed/` - reference results.
 - `data/` - the sequencing reads and the reference files.
 
+> **Note - course VPS:** already done. Check that the files are there:
+> `ls ~/chipseq_abf3` shows the files above, and `ls ~/chipseq_abf3/data`
+> shows 15 files (12 `.fastq.gz` + 3 `TAIR10_*`). If something is missing,
+> run the setup script again (it only adds what is missing).
+
 ### 3. Install the conda environment
 
 A separate environment for this exercise, `chipseq_agent` (the same tools
@@ -247,6 +258,9 @@ conda create -n chipseq_agent -y --override-channels -c conda-forge -c bioconda 
     bioconductor-diffbind bioconductor-deseq2 bioconductor-tximport bioconductor-genomeinfodb
 conda activate chipseq_agent
 ```
+
+> **Note - course VPS:** already done. Check it: `conda activate chipseq_agent`
+> must work, and `which macs3` must show a path containing `chipseq_agent`.
 
 ### 4. Install opencode
 
@@ -275,6 +289,10 @@ from time to time.
 - No free model listed - check the internet connection; the list of models is
   downloaded from the opencode server. If the free model has a different
   name, change `"model"` in `opencode.json`.
+
+> **Note - course VPS:** already installed. Check it with the two commands
+> above: `opencode --version` must show 1.19 or newer (an older version
+> 1.18 means the terminal still uses the system copy - open a new terminal).
 
 ### 5. Start opencode
 
