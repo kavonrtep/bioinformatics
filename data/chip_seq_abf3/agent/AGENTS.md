@@ -57,7 +57,7 @@ treatment.
 
 ## Environment rules
 
-- All tools are already installed and on PATH (conda env `chipseq`): fastp,
+- All tools are already installed and on PATH (conda env `chipseq_agent`): fastp,
   minimap2, samtools, macs3, deeptools, bedtools, seqkit, homer, salmon, R with
   DiffBind, DESeq2, tximport.
 - NEVER install anything (no conda/pip/apt/R install.packages, no downloads).

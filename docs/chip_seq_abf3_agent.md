@@ -236,15 +236,15 @@ the script again: complete files are skipped, and files you have edited
 
 ### 3. Install the conda environment
 
-The same environment as in the
-[original exercise](./chip_seq_abf3.md#installation-and-data) - if you have
-it already, skip `conda create`:
+A separate environment for this exercise, `chipseq_agent` (the same tools
+as in the [original exercise](./chip_seq_abf3.md#installation-and-data), but
+its own name, so it does not clash with environments you already have):
 
 ```bash
-conda create -n chipseq -y --override-channels -c conda-forge -c bioconda \
+conda create -n chipseq_agent -y --override-channels -c conda-forge -c bioconda \
     fastp minimap2 samtools macs3 deeptools bedtools seqkit homer salmon \
     bioconductor-diffbind bioconductor-deseq2 bioconductor-tximport bioconductor-genomeinfodb
-conda activate chipseq
+conda activate chipseq_agent
 ```
 
 ### 4. Install opencode
@@ -281,7 +281,7 @@ the agent then finds the data and all the tools:
 
 ```bash
 cd ~/chipseq_abf3
-conda activate chipseq
+conda activate chipseq_agent
 opencode
 ```
 
@@ -368,7 +368,7 @@ picture.
 ## Step 2 - First contact with the agent
 
 ```bash
-conda activate chipseq
+conda activate chipseq_agent
 cd ~/chipseq_abf3
 opencode
 ```
