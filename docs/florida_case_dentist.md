@@ -202,33 +202,35 @@ find searchtext='Control' target=nodes regex=true;set labelcolor=#0000AA;deselec
 ![hiv_phylogenetic_tree](./img/hiv_tree.png)
 
 #### Understanding the Anatomy of the Tree
+
+The picture above was made with IQ-TREE from the trimmed alignment, rooted on `isolate_ELI` and coloured the same way as in Dendroscope. Your tree will look very similar, but the exact branch lengths and the weakest support values depend on how you trimmed the alignment.
+
 - The Horizontal Branch Lengths (Genetic Distance):
-   - The length of the horizontal lines represents the number of substitutions per site. 
-   - Long Branches: Look at the bottom line leading to isolate_ELI (the African outgroup). It is extremely long. This means the virus has accumulated a massive number of mutations separating it from the Florida cluster. This confirms it is a distant relative. 
+   - The length of the horizontal lines represents the number of substitutions per site. Use the scale bar to read them; the vertical lines only connect branches and their length means nothing.
+   - Long Branches: Look at the bottom line leading to isolate_ELI (the African outgroup). It is extremely long. This means the virus has accumulated a massive number of mutations separating it from the Florida cluster. This confirms it is a distant relative.
    - Short Branches: Look at the cluster containing Dentist_s2, Dentist_s3, and PatientE. The lines are very short. This implies very little evolution has occurred between these samples, suggesting the transmission event happened recently.
 
-- The Edge Values (aLRT Support):
-   - The numbers you see at the branching points (nodes) are not distances. They are statistical confidence values (specifically, approximate Likelihood Ratio Test values).
-   - Range: The picture above is from the PhyML program, which gives the values from 0 to 1. IQ-TREE gives the same kind of values (SH-aLRT) in percent, from 0 to 100, so 0.923 in the picture corresponds to about 92 in your tree. The exact values in your tree differ a little, because they depend on the trimming of the alignment and on the selected model.
-   - Interpretation: An aLRT value tells you: "How much better is this specific branching arrangement compared to other possible arrangements?"
-   - Example: Look at the node connecting PatientC and Dentist_s1. The value is 0.923. This means the statistical model is 92.3% confident that these two sequences cluster together to the exclusion of others. Values above 0.7 or 0.8 (70-80 in IQ-TREE) are generally considered "well-supported."
+- The Numbers at the Nodes (SH-aLRT Support):
+   - The numbers at the branching points (nodes) are not distances. They are statistical support values from the SH-aLRT test (`-alrt 1000`), given in percent, from 0 to 100. (The older version of this exercise used PhyML, which printed the same kind of value as 0 to 1, so 92 here corresponds to 0.92 there.)
+   - Interpretation: the support tells you "how much better is this grouping than the alternatives". Values of 70-80 and above are generally considered well supported; a node with a low value, such as the ones with 0 inside the dentist cluster, must not be used as an argument.
+   - Example: the node joining Dentist_s1 and PatientC has a support of 91, so the data clearly place those two sequences together.
 
 #### The Forensic Conclusion: Monophyly vs. Polyphyly
 - The "Dental Clade" (The Monophyletic Group):
-   - Follow the branches for the Dentist isolates (Red). You will see that Dentist_s1, s2, and s3 form a tight cluster (a "clade") mixed specifically with Patients A, B, C, E, and G.
+   - Follow the branches for the Dentist isolates (red). Dentist_s1, s2 and s3 form one cluster (a "clade") together with Patients A, B, C, E and G, with a support of 92, and no control sequence inside it.
    - This is called Monophyly. In forensic terms, this indicates a Single Source of Infection. The virus did not jump randomly; it radiated from a single origin point.
-
+   - Inside that clade the branching order is only weakly supported. That is expected - those viruses are nearly identical - and it does not matter for the question, which is about the group as a whole.
 
 - The "Community Infections" (The Polyphyletic Group):
-  - Look at Patients D, F, and H. They are not in the dentist's cluster.
-  - Patient H is way up at the top, branching off on their own near Control_8.
-  - Patient F is grouped near Control_6.
+  - Look at Patients D, F and H. They are not in the dentist's cluster.
+  - Patient D is grouped with Control_8, Patient F with Control_5 and Control_6, and Patient H branches off on its own at the base of the Florida samples.
+  - Their branches are as long as those of the controls, i.e. their viruses are as different from the dentist's as any unrelated Florida sample.
 
 This visualizes what we saw in the matrix: These patients acquired HIV from the general "background" population in Florida, not from the dentist.
 
 #### Summary
 This tree provides strong statistical evidence supporting the "Florida Dentist" hypothesis for specific patients.
 Topological Evidence: The grouping of the Dentist with Patients A, B, C, E, and G is distinct from the controls.
-Statistical Evidence: The high aLRT values (e.g., 0.923, 0.844, 0.768) confirm that this grouping is not a random artifact of the data.
+Statistical Evidence: The support values of that grouping and of the branches inside it (92, 86, 91) confirm that it is not a random artifact of the data.
 
 </details>

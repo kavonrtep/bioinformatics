@@ -91,21 +91,22 @@ find searchtext='HIV-2' target=nodes regex=true;set labelcolor=#00AA00;deselect 
 
 ![hiv_tree_dendroscope](./img/hiv_origin.png)
 
+The picture above was made with IQ-TREE (SH-aLRT support in percent, 0-100) and rooted on SIV-MON (Mona monkey, AY340701), the same tree you build in the exercise. HIV-1 is coloured red, HIV-2 green.
+
 1. General Topology and Outgroup
   - Rooting: By setting SIV-MON (Mona Monkey) as the outgroup, the tree is rooted, giving it a direction of time from left to right.
-  - The Major Split: The tree immediately splits into two distinct, massive clades. This indicates that HIV-1 and HIV-2 are not direct relatives of each other. They are as distinct from one another as they are from many other monkey viruses. They represent two completely separate viral lineages.
+  - HIV-1 and HIV-2 are far apart: they sit in two completely different parts of the tree. They are not each other's closest relatives, and they are not a single human virus with a single origin - they are two separate viral lineages.
 
-2. The Origin of HIV-1 (The Red Clade)
-  - Observation: Look at the top half of the tree where the HIV-1 sequences (colored red) are located.
-  - Sister Taxa: The branches immediately connecting to the HIV-1 clusters are labeled SIV-CPZ. CPZ stands for Chimpanzee (Pan troglodytes).
+2. The Origin of HIV-1 (the red sequences, lower half of the picture)
+  - Sister Taxa: the branches around the HIV-1 sequences are labeled SIV-CPZ. CPZ stands for Chimpanzee (Pan troglodytes).
+  - The HIV-1 sequences are not a group *next to* the chimpanzee viruses - they are nested *inside* them.
   - Conclusion: HIV-1 is the result of a zoonotic transmission (spillover) from Chimpanzees to Humans.
 
-3. The Origin of HIV-2 (The Green Clade)
-  - Observation: Look at the bottom half of the tree where the HIV-2 sequences (colored green) are located.
-  - Sister Taxa: These sequences cluster tightly with SIV-SMM, SIV-MAC, and SIV-STM.
+3. The Origin of HIV-2 (the green sequences, upper part of the picture)
+  - Sister Taxa: these sequences cluster tightly with SIV-SMM, SIV-MAC, SIV-STM and SIV-MNE.
   - Host Identification:
      - SIV-SMM: Sooty Mangabey (Cercocebus atys).
-     - SIV-MAC / SIV-STM: Rhesus and Stump-tailed Macaques.
+     - SIV-MAC / SIV-STM / SIV-MNE: Rhesus, Stump-tailed and Pig-tailed Macaques.
 
 The **"African"** Constraint: The instructions explicitly ask to exclude non-African primates. Macaques are Asian primates. Historically, captive Macaques contracted SIV in research centers from Sooty Mangabeys. Therefore, the natural reservoir in Africa is the _Sooty Mangabey_.
 
@@ -114,12 +115,13 @@ Conclusion: HIV-2 originated from a cross-species transmission from Sooty Mangab
 4. Single vs. Multiple Transmission Events
   - The Question: Did HIV jump to humans once (one "Patient Zero") or multiple times?
   - Evidence in the Tree:
-  - Look closely at the HIV-1 clade. All HIV-1 sequences do not form a single "monophyletic" group (a single branch) that separates perfectly from Chimpanzees.
-  - Instead, you see Group O (HIV-1_O) branching off separately, closer to certain SIV-CPZ strains.
-  - Group M (the major pandemic group including subtypes A, B, C, etc.) branches off elsewhere.
-  - Group N clusters with yet another distinct SIV-CPZ lineage.
+  - Look closely at the HIV-1 sequences. They do not form a single "monophyletic" group that separates cleanly from the chimpanzee viruses.
+  - Group O (HIV-1__O) branches off on its own, next to one pair of SIV-CPZ sequences.
+  - Group N (HIV-1__N) sits next to a different SIV-CPZ lineage.
+  - Group M (the pandemic group, subtypes A, B, C, D, F, G, H, J, K) branches off at yet another place.
+  - The same pattern holds for HIV-2: the groups B, A, G and U in this file do not form one clade of their own either. They branch off one after another beside the sooty mangabey / macaque clade, so the smallest clade that contains all of them contains those monkey viruses as well.
 
-Conclusion: This "interspersed" branching pattern proves that multiple independent transmission events occurred. Humans were infected by Chimpanzees on at least three or four separate occasions, giving rise to the different HIV-1 groups (M, N, O, and P). The same pattern holds true for HIV-2 and Sooty Mangabeys.
+Conclusion: This "interspersed" branching pattern shows that multiple independent transmission events occurred. Humans were infected by Chimpanzees on at least three separate occasions (giving the HIV-1 groups M, N and O; group P, not in this file, came from gorillas), and by Sooty Mangabeys several times as well. These are "at least" counts - only the lineages that were sampled can be counted.
 
 Summary of Results:
 
