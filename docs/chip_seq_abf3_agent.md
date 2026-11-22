@@ -8,7 +8,8 @@ the same, but this time **you do not type the commands**. You will:
 2. write an **analysis plan** and discuss it with the teacher,
 3. let a **coding agent** ([opencode](https://opencode.ai)) run the analysis
    step by step,
-4. **check** what the agent did and **interpret** the results yourself.
+4. **check** what the agent did and **interpret** the results yourself,
+5. let the agent collect the results into an **HTML report**.
 
 The agent is a language model that can run commands in your terminal. It is
 fast, but it makes mistakes, and it reports them with the same confidence as
@@ -29,6 +30,7 @@ Contents:
 - [Step 2 - First contact with the agent](#step-2---first-contact-with-the-agent)
 - [Step 3 - Run the analysis step by step](#step-3---run-the-analysis-step-by-step)
 - [Step 4 - Check and interpret the results](#step-4---check-and-interpret-the-results)
+- [Step 5 - Make the report](#step-5---make-the-report)
 - [Optional - the final plan](#optional---the-final-plan)
 - [What to hand in](#what-to-hand-in)
 
@@ -596,6 +598,126 @@ Go to RD29B (AT5G52300), RAB18 (AT5G66400), ABI1 (AT4G26080), ACT2
 - Which part of your plan turned out to be too vague for the agent? How would
   you write it next time?
 
+## Step 5 - Make the report
+
+The results are now spread over many files. In the last step the agent
+collects them into one HTML report: a table of results for every step and
+the plots. The agent writes the report as Markdown, and
+[pandoc](https://pandoc.org) converts it to HTML.
+
+### Install pandoc and poppler
+
+Do this yourself, in a normal terminal (not in opencode - the agent must not
+install anything). The two tools go into their own conda environment,
+`pandoc`, so that the `chipseq_agent` environment does not change:
+
+```bash
+conda create -n pandoc -y -c conda-forge pandoc poppler
+```
+
+- `pandoc` converts Markdown to HTML,
+- `poppler` contains `pdftoppm`, which converts the PDF plots (DiffBind,
+  DESeq2) to PNG pictures - a PDF cannot be shown inside an HTML page.
+
+Check the installation:
+
+```bash
+conda run -n pandoc pandoc --version
+conda run -n pandoc pdftoppm -v
+```
+
+You do not activate this environment. opencode still runs in
+`chipseq_agent`; the script of the agent finds the two tools through the
+`export PATH=...` line in the prompt below.
+
+### The prompt
+
+Start opencode as before (`conda activate chipseq_agent`, `cd ~/chipseq_abf3`,
+`opencode`), switch to the **build** agent and give it this prompt. Read it
+first - change it if your analysis is different (other file names, a step you
+skipped or added, other tables you want to see):
+
+```text
+Make an HTML report of the whole analysis.
+
+1. I have installed pandoc and pdftoppm in a separate conda environment
+   called pandoc. They are not on PATH. Put this line at the start of the
+   script and do not use any conda command:
+   export PATH=$PATH:$CONDA_PREFIX/../pandoc/bin
+   Check that it works with: pandoc --version
+
+2. The plots are PDF files, which cannot be shown in HTML. Convert every
+   page to PNG, into report/img/:
+   pdftoppm -png -r 100 diffbind_plots.pdf report/img/diffbind
+   (one PNG per page; list report/img/ to see the file names). Do the same
+   for the other plot PDFs you made (expression, binding vs expression).
+
+3. Write the report as Markdown, report/report.md, with one section per step
+   of plan.md (use my step names). In each section give the script name and
+   the results as a table:
+   - reads: number of reads before and after filtering, per sample
+   - mapping: mapped reads and % mapped per sample, reads on Mt and Pt
+   - peaks: number of peaks and fragment length per sample
+   - signal around genes: the picture profiles/TSS_profile.png
+   - differential binding: number of sites tested, significant, stronger in
+     ABA, stronger in mock; the 20 most significant sites with position,
+     log2 fold change, FDR and the closest gene with its distance; the plots
+     (in diffbind_plots.pdf: page 1 PCA, 2 heatmap, 3 MA plot, 4 volcano plot)
+   - motifs: the 5 best known motifs with p-value and % of sites and of
+     background
+   - expression: number of genes tested, induced, repressed; the 20 most
+     significant genes with gene ID, symbol, log2 fold change and padj; the
+     plots (page 1 PCA, 2 MA plot)
+   - binding vs expression: the summary table, the test result and the plot
+   Skip a section if the step was not done. Take every number from the
+   result files with a command, never from memory. Round numbers to 3
+   significant digits. Give every picture a caption saying what it shows.
+   Do not interpret the results.
+
+4. Convert it to one HTML file (run it inside report/, so that the pictures
+   are found):
+   cd report && pandoc report.md -o report.html --standalone \
+       --embed-resources --toc --metadata title="ChIP-seq of ABF3"
+
+Write it as a script in scripts/ like the other steps, and tell me which file
+to open.
+```
+
+The agent needs 1-2 minutes. It writes one script (e.g.
+`scripts/12_report.sh`) that makes `report/report.md`, the pictures in
+`report/img/` and `report/report.html`. The pictures are stored inside the
+HTML file, so `report.html` alone is the whole report.
+
+- `pandoc: command not found` in the log - the `pandoc` environment is
+  missing, or opencode was not started from the activated `chipseq_agent`
+  environment (then `$CONDA_PREFIX` is empty). Check with
+  `ls $CONDA_PREFIX/../pandoc/bin/pandoc`.
+
+### Check the report
+
+Open the report in a web browser:
+
+```bash
+firefox ~/chipseq_abf3/report/report.html
+```
+
+- Is there a section for every step you did? Are all the pictures shown,
+  each under the right caption (is the "PCA" really a PCA plot)? The agent
+  cannot look at pictures - it only knows the page order you gave it.
+- Compare three numbers of the report with your notes in `plan.md` (*Result*,
+  *My check*), e.g. the number of peaks of one sample, the number of sites
+  stronger in ABA, the number of induced genes. Do they agree?
+- Take the most significant site of the report and find it in
+  `diffbind_ABA_vs_mock.tsv`. Is it really the site with the lowest FDR? Is
+  the closest gene the same as in `sites_closest_gene.tsv`?
+- Read `scripts/12_report.sh`. Where does each table come from - which file
+  and which command?
+- The report has no interpretation - that is your part, in `answers.md`.
+
+If you want to change something (another table, more sites, a different
+order), tell the agent what to change in the script and let it run the script
+again. Do not edit `report.html` by hand.
+
 ## Optional - the final plan
 
 At the end you know all the steps and what each of them produces. Write
@@ -614,5 +736,6 @@ From `~/chipseq_abf3`:
 - `plan.md` - your outline and all steps with results and your checks
   (and the final plan, if you wrote it),
 - `scripts/` - the scripts the agent wrote,
+- `report/report.html` - the report from Step 5,
 - the conversation exported with `/export`,
 - `answers.md` - your answers to the questions in Step 4.
