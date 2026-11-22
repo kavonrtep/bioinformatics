@@ -137,6 +137,7 @@ Introduction slides for Exercise 3 (weeks 5-7): [assembly_intro.pdf](./slides/as
 # Week 9 (Nov 23)
 
 ## Creating phylogenetic tree
+  - Introduction and solutions: [phylogeny_intro.pdf](./slides/phylogeny_intro.pdf) - how to read a tree, the three cases, and the solutions (shown after the exercises)
   - [Exercise 1 - Comparison of phylogenetic trees based on amino acid and nucleotide sequences of ubiquitin gene](./ubiquitin_tree_example.md#comparison-of-phylogenetic-trees-based-on-amino-acid-and-nucleotide-sequences-of-ubiquitin-gene)
   - [Exercise 2 - The case of the Florida dentist](./florida_case_dentist.md#the-case-of-the-florida-dentist)
   - [Exercies 3 - Origin of HIV](./origin_of_hiv.md)

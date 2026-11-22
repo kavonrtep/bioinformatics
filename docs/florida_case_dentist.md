@@ -1,5 +1,7 @@
 # The case of the Florida dentist
 
+Introduction slides (how to read a phylogenetic tree, and the case): [phylogeny_intro.pdf](./slides/phylogeny_intro.pdf)
+
 This exercise is based on a real incident that occurred in Southern Florida in the 1990s, involving a dentist and a group of patients who claimed to have contracted HIV from their dental practitioner. If this assertion holds true, we would expect the HIV virus isolated from the dentist to be more closely related to the patients' virus than to other 'control' sequences from the wider population. To test this hypothesis, we will compare HIV gene sequences isolated from the dentist, his patients, and the wider population, using these alignments to construct a phylogenetic tree.
 
 We will utilize the *env* gene, which codes for the outer coat of the HIV virus. The *env* sequences, obtained via PCR from the patients,dentist (three samples), control samples and outgroup, are available at the following link: https://raw.githubusercontent.com/kavonrtep/bioinformatics/master/data/phylogenetic/hiv_env_renamed.fna
@@ -101,58 +103,82 @@ Overall the matrix supports a coherent transmission cluster: Dentist + Patients 
 <hr>
 
 
-5. Construct a phylogenetic tree using the MSA file. Use the PhyML program on Galaxy server. Server is available at https://galaxy.pasteur.fr
+5. Construct a phylogenetic tree using the MSA file. Use the IQ-TREE program, which runs locally. IQ-TREE first selects the substitution model which best fits the input data (ModelFinder), then it calculates the maximum likelihood tree with the selected model.
 
-Use Phyml-SMS program with default settings. This script runs SMS to select the substitution model which best fits the input data. Then is runs PhyML with the selected model.
+IQ-TREE is installed in its own conda environment. If the environment does not exist yet (`conda activate iqtree` fails), create it first:
+
+```shell
+conda create -n iqtree -y --override-channels -c conda-forge -c bioconda iqtree
+```
+
+Calculate the tree from the trimmed alignment (it takes a few seconds):
+
+```shell
+conda activate iqtree
+iqtree -s hiv_env_aligned_trimmed.fna -alrt 1000
+conda deactivate
+```
+
+- `-s` - the alignment
+- `-alrt 1000` - calculate the support of each branch (SH-aLRT test, 1000 replicates)
+- no model is given, so the best model is selected automatically
+
+All output files start with the name of the alignment:
+- `hiv_env_aligned_trimmed.fna.iqtree` - the report: the list of tested models, the selected model, the tree drawn as text
+- `hiv_env_aligned_trimmed.fna.treefile` - the tree in Newick format
+- `hiv_env_aligned_trimmed.fna.log` - the log of the run
+
+Inspect the report (`less hiv_env_aligned_trimmed.fna.iqtree`). Which model was selected? How many models were tested?
 
 <details>
-<summary>PhyML-SMS results interpretation</summary>
+<summary>IQ-TREE model selection - results interpretation</summary>
 
-## Interpreting the Smart Model Selection (SMS) Output
+## Interpreting the model selection (ModelFinder) output
 
-The goal of SMS is to choose the substitution model that best fits your alignment. It compares many models and picks the one with the lowest AIC (Akaike Information Criterion). Lower AIC = better fit with fewer assumptions.
+The goal of the model selection is to choose the substitution model that best fits your alignment. IQ-TREE compares many models and picks the one with the lowest BIC (Bayesian Information Criterion). Lower BIC = better fit with fewer parameters. The report also gives AIC and AICc; they often prefer a slightly more complex model than BIC.
 
-### What SMS evaluated
+The numbers below are from the untrimmed alignment (`hiv_env_aligned.fna`). Your numbers, and possibly the selected model, will differ depending on how you trimmed the alignment.
 
-SMS tested different combinations of:
--   **Substitution model** (e.g., GTR, TN93)
--   **Rate variation** across sites (e.g., +G = gamma distribution, +I = invariant sites)
--   **Other parameters** such as the number of rate categories K
+### What was evaluated
 
-It then reports likelihood scores, AIC, and BIC for each tested model.
+IQ-TREE tested different combinations of:
+-   **Substitution model** (e.g., JC, HKY, TN, TPM3u, TVM, GTR) - how many different substitution rates are allowed
+-   **Base frequencies** (+F = frequencies counted from the alignment)
+-   **Rate variation** across sites (e.g., +G4 = gamma distribution with 4 categories, +I = invariant sites, +R2 = two free rate categories)
 
-### What SMS selected
+It reports the log-likelihood (LogL), AIC, AICc and BIC for each tested model in the section `List of models sorted by BIC scores`.
 
-SMS chose:
+### What was selected
 
-**Selected model: GTR + G**
+**Best-fit model according to BIC: TPM3u+F+G4**
 
 Meaning:
 
--   **GTR (General Time Reversible)**: the most flexible DNA substitution model; each nucleotide substitution type can have its own rate.
--   **+G (Gamma rate variation)**: different sites in the alignment evolve at different speeds. Gamma captures this heterogeneity.
--   **Number of categories:** 4 (standard discretization)
--   **Proportion of invariant sites:** fixed to 0 in SMS’s final evaluation (model simplification)
--   **Gamma shape parameter:** ~0.855 (low values mean many slow sites and a few fast-evolving sites)
-    
-### Why GTR+G was chosen
+-   **TPM3u**: a model with three substitution rates - simpler than GTR (General Time Reversible), the most flexible model, where each of the six substitution types has its own rate.
+-   **+F**: base frequencies are taken from the alignment.
+-   **+G4 (Gamma rate variation)**: different sites in the alignment evolve at different speeds. Gamma with 4 categories captures this heterogeneity.
+-   **Gamma shape alpha:** ~0.83 (low values mean many slow sites and a few fast-evolving sites)
+
+### Why TPM3u+F+G4 was chosen
 
 Looking at the table:
 
-| Model       | AIC                  |
-|-------------|----------------------|
-| **GTR + G** | **4289.97** (lowest) |
-| GTR + G + I | 4291.97              |
-| TN93 + G    | 4314.93              |
-| GTR         | 4357.38              |
+| Model          | LogL     | AIC     | BIC                  |
+|----------------|----------|---------|----------------------|
+| **TPM3u+F+G4** | -2171.56 | 4433.12 | **4608.36** (lowest) |
+| TVM+F+G4       | -2168.11 | 4430.22 | 4613.26              |
+| TIM3+F+G4      | -2171.30 | 4434.60 | 4613.74              |
+| TPM3u+F+I+G4   | -2171.65 | 4435.29 | 4614.44              |
+| GTR+F+G4       | -2167.89 | 4431.78 | 4618.71              |
 
-GTR+G has the **lowest AIC**, meaning it explains the alignment well without unnecessary complexity.  
-Models with +I didn't improve the fit enough to justify the extra parameter.
+TPM3u+F+G4 has the **lowest BIC**, meaning it explains the alignment well without unnecessary complexity.
+GTR+F+G4 has a slightly better likelihood (LogL), but it needs more parameters, and the improvement is too small to justify them. Models with +I didn't improve the fit either.
+Note that all the best models include +G4: rate variation among sites is much more important here than the exact substitution model.
 
 </details>
 <hr>
 
-6. Download tree file in Newick format and visualize it using Dendroscope program. Alternatively tree can be visualized using web-based Presto tool http://www.atgc-montpellier.fr/presto/
+6. Visualize the tree file in Newick format (`hiv_env_aligned_trimmed.fna.treefile`) using Dendroscope program. Alternatively tree can be visualized using web-based tools, e.g. [iTOL](https://itol.embl.de/) or [IcyTree](https://icytree.org/).
 
 7. Use command tool to color dentist, patients, and control sequences in the tree. Use the following command:
 
@@ -183,9 +209,9 @@ find searchtext='Control' target=nodes regex=true;set labelcolor=#0000AA;deselec
 
 - The Edge Values (aLRT Support):
    - The numbers you see at the branching points (nodes) are not distances. They are statistical confidence values (specifically, approximate Likelihood Ratio Test values).
-   - Range: They range from 0 to 1 (or 0 to 100%).
+   - Range: The picture above is from the PhyML program, which gives the values from 0 to 1. IQ-TREE gives the same kind of values (SH-aLRT) in percent, from 0 to 100, so 0.923 in the picture corresponds to about 92 in your tree. The exact values in your tree differ a little, because they depend on the trimming of the alignment and on the selected model.
    - Interpretation: An aLRT value tells you: "How much better is this specific branching arrangement compared to other possible arrangements?"
-   - Example: Look at the node connecting PatientC and Dentist_s1. The value is 0.923. This means the statistical model is 92.3% confident that these two sequences cluster together to the exclusion of others. Values above 0.7 or 0.8 are generally considered "well-supported."
+   - Example: Look at the node connecting PatientC and Dentist_s1. The value is 0.923. This means the statistical model is 92.3% confident that these two sequences cluster together to the exclusion of others. Values above 0.7 or 0.8 (70-80 in IQ-TREE) are generally considered "well-supported."
 
 #### The Forensic Conclusion: Monophyly vs. Polyphyly
 - The "Dental Clade" (The Monophyletic Group):

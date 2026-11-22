@@ -1,5 +1,7 @@
 ## Phylogenetic Analysis of HIV to Determine Its Origin in African Primates 
 
+Introduction slides (how to read a phylogenetic tree, and the case): [phylogeny_intro.pdf](./slides/phylogeny_intro.pdf)
+
 ### Introduction 
 
 Human Immunodeficiency Viruses (HIV-1 and HIV-2) are closely related to Simian Immunodeficiency Viruses (SIVs) found in various African primate species. Understanding the evolutionary relationships between HIV and SIV strains can reveal the origins of HIV and its transmission pathways from primates to humans. This guide outlines the steps to perform a phylogenetic analysis of HIV sequences using open-source tools to determine their primate origins.
@@ -32,34 +34,48 @@ mafft --auto HIV_sequences.fasta > HIV_sequences_aligned.fasta
 Inspect the alignment using **Jalview** to ensure quality and make any necessary adjustments. What is overall quality of the alignment? Are there any regions with poor alignment that need to be trimmed or corrected?
   
 
-#### 3. Construct Phylogenetic Tree Using Galaxy’s PhyML-SMS 
+#### 3. Construct Phylogenetic Tree Using IQ-TREE
 
-  - Go to [Galaxy Pasteur](https://galaxy.pasteur.fr/) .
-  - Click on `Upload Data`.
-  - Select and upload `HIV_sequences_aligned.fasta`.
-  - In the tools panel, search for **PhyML-SMS** .
-  - Select the **PhyML-SMS**  tool from the search results.
-  - **Configure PhyML-SMS Parameters** : 
-     - **Alignment file** : `HIV_sequences_aligned.fasta`
-     - **Data type** : DNA
-     - Other parameters - default
- 
-> Note : PhyML-SMS may take longer time to finish depending on the number of sequences. Backup of the precomputed results is available in Galaxy history: https://galaxy.pasteur.fr/u/petrnovak/h/origin-of-hiv
- 
-#### 4. Inspect output from PhyML-SMS
+The maximum likelihood tree is calculated locally with the **IQ-TREE** program. IQ-TREE first tests many substitution models and selects the one which best fits the alignment (ModelFinder), then it calculates the tree with the selected model.
 
-There are four output datasets: 
- - SMS compare models
- - PhyML newick tree
- - SMS Best Model
- - PhyML Statistics
+IQ-TREE is installed in its own conda environment. If the environment does not exist yet (`conda activate iqtree` fails), create it first:
 
- - Download the tree in Newick format for visualization.
+```bash
+conda create -n iqtree -y --override-channels -c conda-forge -c bioconda iqtree
+```
 
-#### 4. Visualize and Analyze the Tree in Dendroscope 
+Calculate the tree:
+
+```bash
+conda activate iqtree
+iqtree -s HIV_sequences_aligned.fasta -alrt 1000 -T 4
+conda deactivate
+```
+
+- `-s` - the alignment
+- `-alrt 1000` - calculate the support of each branch (SH-aLRT test, 1000 replicates)
+- `-T 4` - use 4 CPU threads
+- no model is given, so the best model is selected automatically
+
+> Note : IQ-TREE needs 1-2 minutes for this alignment. If something goes wrong, the precomputed alignment and results are in `~/Desktop/Bioinformatics/data/phylogenetic/precomputed/` (`HIV_sequences_aligned.fasta` and its `.treefile` / `.iqtree`).
+
+#### 4. Inspect output from IQ-TREE
+
+All output files start with the name of the alignment:
+ - `HIV_sequences_aligned.fasta.iqtree` - the report: the list of tested models, the selected model, the tree drawn as text
+ - `HIV_sequences_aligned.fasta.treefile` - the tree in Newick format, for visualization
+ - `HIV_sequences_aligned.fasta.log` - the log of the run
+
+Open the report (`less HIV_sequences_aligned.fasta.iqtree`):
+ - Which model was selected (`Best-fit model`)?
+ - How many sites of the alignment are constant and how many are parsimony informative?
+
+IQ-TREE prints a warning that some sequence names were changed: the character `;` is not allowed in the Newick format, so it is replaced by `_` (e.g. `HIV-1;_B;_K03455` becomes `HIV-1__B__K03455`).
+
+#### 5. Visualize and Analyze the Tree in Dendroscope 
   - Open Dendroscope 
-  - Navigate to `File` > `Open` and select the downloaded tree file.
-  - Find `SIV-MON;_Mona_monkey;_AY340701` and set it as outgroup
+  - Navigate to `File` > `Open` and select the tree file `HIV_sequences_aligned.fasta.treefile`.
+  - Find `SIV-MON__Mona_monkey__AY340701` and set it as outgroup
   - Identify major groups and subtypes of HIV-1 and HIV-2. You can use command window to select and color HIV-1 and HIV-2 leaves:
 ```
 find searchtext='HIV-1' target=nodes regex=true;set labelcolor=#AA0000;deselect all; 

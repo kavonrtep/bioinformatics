@@ -1,4 +1,6 @@
 # Comparison of phylogenetic trees based on amino acid and nucleotide sequences of ubiquitin gene
+
+Introduction slides (how to read a phylogenetic tree): [phylogeny_intro.pdf](./slides/phylogeny_intro.pdf)
   1. Open Jalview program and load the ubiquitin nucleotide sequences from `~/Desktop/Bioinformatics/data/phylogenetic/ubiquitin.fna`
   2. Create a multiple sequence alignment (MSA) using the ubiquitin nucleotide sequences. You can use mafft program from Jalview interface.
   3. Convert DNA alignment to amino acid alignment using the translation tool in Jalview. Use menu `Calculate > Translate as cDNA`
