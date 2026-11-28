@@ -1,121 +1,148 @@
-# Epitope Selection Exercise for Antibody/Vaccine Design
+# Homework - choosing an epitope on a viral glycoprotein
 
-## Scenario
+Introduction slides: [structure_intro.pdf](./slides/structure_intro.pdf)
 
-A new strain of Nipah Virus has emerged. Your team needs to rapidly identify surface regions on the viral Attachment Glycoprotein (G) that are accessible, flexible, and immunogenic to design a neutralizing antibody or peptide vaccine.
+### Exercise 10.4 - Where would you aim an antibody?
 
----
+**Scenario.** A new strain of Nipah virus has emerged. Nipah is a henipavirus with a case
+fatality rate between 40 and 75 %, it jumps from fruit bats to humans, and there is no
+licensed human vaccine. Your team has the sequence of its **attachment glycoprotein G** - the
+protein on the surface of the virion that binds the receptor on the host cell - and needs to
+pick a region against which to raise a neutralising antibody or build a peptide vaccine.
 
-## 1. Structure Prediction
+No experimental structure is assumed to exist for this strain, so you work from a prediction.
 
-We need the 3D structure of the viral surface protein to understand where antibodies can bind. Since this is a "novel" strain, we assume no crystal structure exists yet.
+**This is the assessed homework.** What you hand in is listed at the end.
 
-Amino Acid Sequence (FASTA format):
+#### Data
 
-```fasta
->NIPAV_GLYCOPROTEIN
-MPAENKKVRFENTTSDKGKIPSKVIKSYYGTMDIKKINEGLLDSKILSAFNTVIALLGSI
-VIIVMNIMIIQNYTRSTDNQAVIKDALQGIQQQIKGLADKIGTEIGPKVSLIDTSSTITI
-PANIGLLGSKISQSTASINENVNEKCKFTLPPLKIHECNISCPNPLPFREYRPQTEGVSN
-LVGLPNNICLQKTSNQILKPKLISYTLPVVGQSGTCITDPLLAMDEGYFAYSHLERIGSC
-SRGVSKQRIIGVGEVLDRGDEVPSLFMTNVWTPPNPNTVYHCSAVYNNEFYYVLCAVSTV
-GDPILNSTYWSGSLMMTRLAVKPKSNGGGYNQHQLALRSIEKGRYDKVMPYGPSGIKQGD
-TLYFPAVGFLVRTEFKYNDSNCPITKCQYSKPENCRLSMGIRPNSHYILRSGLLKYNLSD
-GENPKVVFIEISDQRLSIGSPSKIYDSLGQPVFYQASFSWDTMIKFGDVLTVNPLVVNWR
-NNTVISRPGQSQCPRFNTCPEICWEGVYNDAFLIDRINWISAGVFLDSNQTAENPVFTVF
-KDNEILYRAQLASEDTNAQKTITNCFLLKNKIWCISLVEIYDTGDNVIRPKLFAVKIPEQ
-CT
+```bash
+ls ~/Desktop/Bioinformatics/data/structural/
 ```
 
+- `nipah_g_glycoprotein.fasta` - the sequence, 602 aa
+- `nipah_g_model.cif` - AlphaFold 3 model (mmCIF, for Mol*)
+- `nipah_g_model.pdb` - the same model in PDB format (for tools that need PDB)
+- `nipah_g_glycosylated_model.cif` - the same protein modelled **with its N-glycans**
 
-- Analyze the protein sequence on https://alphafoldserver.com/ (it is necessary to use a Google login).
-  > **Note:** AlphaFold predictions can take from minutes to hours depending on server load. It provides a zip file with 5 best models in mmCIF format. Some tools require PDB format. This can be obtained by conversion from mmCIF on https://project-gemmi.github.io/wasm/convert/cif2pdb.html 
-- Alternatively, you can download the structure directly from the link below:
-  - https://drive.google.com/drive/folders/1tYiYlAWAtlc3gXz8w_WYushtdwatg1ZT?usp=sharing
-  - There are two files, one in PDB format and one in mmCIF format. Download both of them:
-     - `fold_glycp_nipav_model_0.cif`
-     - `fold_glycp_nipav_model_0.pdb`
+> These models were made on the [AlphaFold Server](https://alphafoldserver.com/) for this
+> course. If you want to repeat the prediction yourself, paste the FASTA sequence there
+> (Google account needed, minutes to hours depending on the queue). AlphaFold Server returns
+> mmCIF; tools that insist on PDB format can be fed through the converter at
+> [project-gemmi.github.io/wasm/convert/cif2pdb.html](https://project-gemmi.github.io/wasm/convert/cif2pdb.html).
 
-- Go to Mol* Viewer (https://molstar.org/viewer) and upload the mmCIF file.
-- Set coloring to pLDDT (Set Coloring/Residue Property/Validation/pLDDT confidence).
-- Look at the pLDDT (confidence) coloring:
-   - Which parts are blue (confident/structured)?
-   - Which parts are yellow/orange (low confidence/disordered)?
+#### 1. Read the model before you trust it
 
-Low pLDDT often correlates with natural disorder, not just "bad prediction."
+1. Open [Mol*](https://molstar.org/viewer/) and load `nipah_g_model.cif` through **Open Files**.
+2. Colour it by confidence: Polymer `...` -> **Set Coloring** -> **Validation** ->
+   **pLDDT Confidence**.
+3. Describe the model in two sentences: which part is a well-packed globular domain, and which
+   part is a long, low-confidence region? Roughly where is the boundary?
+4. Nipah G is a **type II membrane protein**: a short cytoplasmic tail, one transmembrane
+   helix, a stalk, and then the globular head that binds the receptor. Which of these can you
+   recognise in the model, and which parts does the model not really know?
+5. An antibody in the bloodstream can only reach part of this protein. Which part?
 
-## 2. Disorder Analysis
+#### 2. Disorder - the same question from the sequence side
 
-Antibodies often bind better to flexible loops on the protein surface (induced fit) rather than rigid, flat surfaces. We need to find these "wobbly" bits.
+Low pLDDT often means the region has no fixed structure at all, rather than that the predictor
+failed. Check this independently.
 
-**Tool:** AIUPred - Prediction of Intrinsically Unstructured Proteins
+6. Go to [AIUPred](https://aiupred.elte.hu/) and submit the same FASTA sequence
+   (use the **AIUPred** disorder prediction).
+7. Mark the regions that rise above the 0.5 threshold. Do they coincide with the orange and
+   yellow parts of the AlphaFold model?
 
-- Go to https://aiupred.elte.hu/
-- Input the same FASTA sequence from Phase 1.
-- Run the prediction (use "AIUPred-binding").
-- Analyze: Identify peaks above the 0.5 threshold.
-- Do these peaks correspond to the "low confidence" (yellow/orange) regions you saw in AlphaFold?
+#### 3. Pick candidate epitopes
 
----
+Guidelines - best to worst structural targets for a **linear peptide** epitope:
 
-
-## 3. Identification of Suitable Epitopes
-
-### Guidelines for Selecting Epitopes for Antibody Generation
-
-**Best to Worst Structural Targets:**
-
-- **Flexible loops and turns** are ideal targets – These naturally disordered regions are surface-exposed and flexible, allowing antibodies to bind through induced fit. Synthetic peptides naturally adopt flexible conformations in solution, perfectly mimicking native loops.
-- Look for **high surface accessibility** – Your epitope must be exposed to solvent (>25-50% accessible surface area). The amino acid side chains should protrude into the water, not be buried inside the protein core.
-- Prefer **hydrophilic, charged regions** – Choose sequences rich in polar residues (S, T, N, Q) and charged amino acids (D, E, K, R). Avoid stretches of hydrophobic residues (L, V, I, F, W), which typically indicate buried regions.
-- **Alpha-helices are risky but possible** – Surface-exposed helices can be epitopes, but short synthetic peptides often lose their helical structure in solution and become random coils. The antibody may then fail to recognize the rigid helix on the native protein. Only choose helices if you understand this limitation.
-- **Avoid beta-sheets** – Beta-strands are stabilized by hydrogen bonding with neighboring strands. A single peptide extracted from a beta-sheet context will collapse or aggregate and won't represent the native structure.
-- **Protruding geometry works better than flat surfaces** – Antibodies bind more effectively to "bumps" or projecting features than to flat surfaces. Look for regions that stick out from the protein structure.
-
-A suitable epitope length for antibody design is generally 10-20 amino acids, with 15 residues often recommended as a good starting point for linear peptides.
+- **Flexible loops and turns are the best targets.** They are exposed, and a synthetic peptide
+  in solution is flexible too, so it mimics the native shape.
+- **Demand surface exposure.** The side chains must point into the solvent. In Mol* you can
+  check this directly: `...` -> **Set Coloring** -> **Residue Property** ->
+  **Accessible Surface Area**.
+- **Prefer hydrophilic and charged stretches** (S, T, N, Q, D, E, K, R). Long hydrophobic
+  stretches (L, V, I, F, W) mean buried.
+- **Helices are risky.** A short peptide cut out of a helix usually loses the helix in solution
+  and the antibody then fails to recognise the real protein.
+- **Avoid beta strands.** A strand taken out of its sheet has nothing to pair with; it
+  collapses or aggregates.
+- **Protruding beats flat.** Antibodies bind bumps better than plains.
+- **Length: 10-20 residues**, 15 is a good default.
 
 ![epitope](./img/epitope.png)
 
+8. Use [DiscoTope 3.0](https://services.healthtech.dtu.dk/services/DiscoTope-3.0/) to predict
+   B-cell epitopes from the 3D structure. Upload `nipah_g_model.pdb`, run it, inspect the
+   coloured 3D model and download the results (a zip with a CSV of per-residue scores).
+   (If the DTU server is busy, the same tool runs at
+   [biolib.com/DTU/DiscoTope-3](https://biolib.com/DTU/DiscoTope-3/).)
+9. Shortlist two or three candidate regions of 10-20 residues that are **high-scoring**,
+   **surface-exposed** and **in the part of the protein an antibody can actually reach**.
 
-To select potential epitopes we will use [DiscoTope 3.0](https://services.healthtech.dtu.dk/services/DiscoTope-3.0/), which predicts discontinuous B-cell epitopes from 3D structures.
+#### 4. The glycan shield
 
+A perfect epitope is useless if it is buried under sugar. Viruses exploit this: HIV, influenza
+and the henipaviruses all coat their surface proteins with host-made glycans, which the immune
+system largely ignores as "self".
 
-- Go to DiscoTope 3.0: https://services.healthtech.dtu.dk/services/DiscoTope-3.0/
-- Upload the **PDB** file you generated in Phase 1 (AlphaFold).
-- Run the prediction.
-- Analyze the results: The tool will color-code the 3D model by "Epitope Propensity."
-- Inspect the 3D structure in the viewer.
-- Download the resulting zip file containing the scores.
-- Find a region that is:
-  - **Red/High Score** in DiscoTope (good epitope)
-  - **Surface exposed** (visible on the outside)
-  - Use the guidelines above to pick the best candidate epitope (10-20 residues).
+10. Run [NetNGlyc](https://services.healthtech.dtu.dk/services/NetNGlyc-1.0/) on the sequence.
+    It looks for the **N-X-S/T** sequon (X is anything but proline) and scores how likely each
+    one is to be used.
+11. List the predicted sites. Do any of them fall inside your candidate epitopes - or within
+    about 10-15 residues of them, close enough for the glycan to cover them?
+12. Load `nipah_g_glycosylated_model.cif` in Mol* - this is the same protein modelled together
+    with its sugars. Look at how much of the surface they bury. Does your epitope survive?
+13. If it does not, go back and choose another one.
 
----
+#### 5. What to hand in
 
-## 4. Glycosylation Site Analysis
+A single document (PDF or Markdown), about one page plus figures:
 
-A great epitope is useless if it's covered in sugars (glycans) that block antibodies.
+1. **Your chosen epitope**: residue range and the one-letter sequence.
+2. **One figure from Mol\***, showing the epitope highlighted on the surface of the model
+   (cartoon or surface representation, epitope in a contrasting colour, exported with the
+   screenshot button).
+3. **Your justification**, half a page, that answers:
+   - why this region is reachable by an antibody at all,
+   - what its secondary structure is, and why that is or is not a problem for a peptide,
+   - its DiscoTope score and surface exposure,
+   - why it is not glycosylated,
+   - how confident the model is in that part of the structure (pLDDT), and what that means for
+     how much you believe your own choice.
+4. **One sentence** on the biggest weakness of this whole analysis.
 
-- Use the tool [NetNGlyc](https://services.healthtech.dtu.dk/services/NetNGlyc-1.0/) to predict N-linked glycosylation sites on your selected epitope.
-- NetNGlyc predicts N-linked glycosylation sites in proteins using artificial neural networks that examine the sequence context of Asn-Xaa-Ser/Thr motifs (where Xaa can be any amino acid except proline).
-- Use the FASTA sequence of the Nipah Virus Glycoprotein (from Phase 1) as input.
-- Record any predicted N-glycosylation sites within your chosen epitope region.
-- Check if your chosen "best epitope" region(s) contains predicted glycosylation sites. If so, reconsider your choice and select an alternative epitope that is not glycosylated.
-- Open the CSV file from DiscoTope output in spreadsheet software (Excel, LibreOffice Calc) and compare with glycosylation sites.
+<details><summary>Hints and what a good answer contains</summary>
 
-> **Note:** Many pathogens, like HIV, cover themselves with a dense layer of glycans to act as a shield, hiding their vulnerable parts from the immune system.
+**The model.** Mean pLDDT is about 81, but it is not evenly distributed: everything up to
+roughly residue 210 is below 70 - and large parts of it below 50 - while the C-terminal
+globular head is predicted with high confidence. That low-confidence N-terminal part is the
+cytoplasmic tail, the transmembrane helix and the stalk. The stalk is a coiled coil that only
+exists when four copies of the protein assemble; modelled as a single chain in a vacuum, it has
+nothing to coil against, so the predictor has little to say about it. This is a good example of
+low pLDDT meaning *"this is not a structure on its own"* rather than *"the method failed"*.
 
----
+**Which part an antibody can reach.** Only the head. The cytoplasmic tail is inside the
+virion, the transmembrane helix is in the membrane. An epitope chosen in the first ~200
+residues would be worthless - and it would also be the part of the model you trust least. Both
+arguments point the same way, which is a good sign.
 
-### Visualizing Glycosylated Structure
+**Glycosylation.** The sequence contains **eight N-X-S/T sequons**, at N12, N72, N159, N306,
+N378, N417, N481 and N529. The first three are in the tail and stalk; the five in the head -
+**306, 378, 417, 481, 529** - are the ones that matter for your choice. NetNGlyc will give each
+a score; treat a predicted site as occupied unless you have evidence otherwise, and keep your
+epitope well clear of it, because the glycan is much bigger than the asparagine it hangs from.
 
-When modeling structure with AlphaFold, it is possible to add post-translational modifications including glycosylation. A model with glycosylated sites can be downloaded from: https://drive.google.com/drive/folders/1tYiYlAWAtlc3gXz8w_WYushtdwatg1ZT?usp=sharing
+**A good answer** is not identified by which loop it picks - several defensible choices exist.
+It is identified by the reasoning: the region is in the head, it is exposed, it is a loop
+rather than an isolated strand, it is away from the sequons, it is in a part of the model with
+decent pLDDT, and the student says so with the evidence next to each claim.
 
-- File name: `fold_nipav_with_glycosylated_model_0.cif`
-- Download and open it in Mol* Viewer (https://molstar.org/viewer) to visualize glycosylated sites on the structure.
+**The weakness to notice.** Everything here rests on a single predicted model of a single
+chain, scored by a tool (DiscoTope) that was itself trained on predicted structures. The real
+protein is a tetramer on a crowded membrane, carrying real glycans, and the antibody has to
+bind *that*. Nothing in this pipeline was validated by an experiment - which is why the next
+step in a real project is to make the peptide and test it.
 
-
-## 5. Final Epitope Selection
-
-Based on your analyses from Phases 1-4, select the best epitope region for antibody or vaccine design. Justify your choice.
+</details>

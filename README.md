@@ -11,7 +11,7 @@
 - [Week 7 - Genome assembly - cont.](./docs/Practicals.md#week-7-nov-9)
 - [Week 8 - ChiP Seq analysis](./docs/Practicals.md#week-8-nov-16)
 - [Week 9 - Molecular phylogenetics](./docs/Practicals.md#week-9-nov-23)
-- [Week 10 - Protein structure prediction](./docs/Practicals.md#week-10-nov-30)
+- [Week 10 - Protein structure and structure prediction](./docs/Practicals.md#week-10-nov-30)
 
  
 ## Course Materials

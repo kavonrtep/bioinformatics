@@ -1,194 +1,193 @@
-# Mol* viewer introduction
-Mol* (Molstar) is a web-based molecular visualization tool designed for high-performance rendering of large biomolecular structures. It is widely used in structural biology for visualizing proteins, nucleic acids, and complexes at atomic resolution. Mol* is accessible through web browsers and integrates with various databases, including the Protein Data Bank (PDB).
+# Mol* viewer
 
-- Standalone Mol* can be accessed at: https://molstar.org/
-- Manual: https://molstar.org/viewer-docs/
-![molstar_logo.png](https://molstar.org/viewer-docs/img/generalinterface3.png)
+Introduction slides: [structure_intro.pdf](./slides/structure_intro.pdf)
 
-## Accessing Mol* in RCSB PDB
-Mol* is the default 3D viewer on the RCSB PDB website. Go to RCSB PDB (https://www.rcsb.org/) and search for a structure `4HHB`. Click on the "3D View" tab to launch Mol* and explore the structure interactively.
+Mol* (pronounced "molstar") is the molecular viewer that runs in a browser with no
+installation. It is the default 3D viewer of both [RCSB PDB](https://www.rcsb.org/) and
+[PDBe](https://www.ebi.ac.uk/pdbe/), and it is also what AlphaFold DB and most prediction
+servers use to show you their results. Learning it once pays off everywhere.
 
-### Layout Overview
-- Center (3D Canvas): This is where your molecule is displayed. You can use your mouse to rotate and zoom the structure.
-  - Controls:
-    - Left-click + drag: Rotate
-    - Right-click + drag: Pan
-    - Scroll wheel: Zoom in/out
-- Top (Sequence Panel): Shows the amino acid sequence of the protein chains. 
-   - Pointing on a residue will highlight it in the 3D view.
-   - Clicking a residue will zoom into that part of the structure
-- Right (Controls Panel): Contains all tools for visualization, measurements, and export.
-   - Components List: Located in the Controls Panel. It lists Polymers, Ligands, Waters, and Ions. You can click the "eye" icon next to any component to hide or show it
-   - Measurements: Provides measuring options such as the distance between atoms and torsional/dihedral angles (angle between 4 connected atoms,...).
+- Standalone viewer: [https://molstar.org/viewer/](https://molstar.org/viewer/)
+- Manual: [https://molstar.org/viewer-docs/](https://molstar.org/viewer-docs/)
+
+*The instructions below were checked against Mol\* 5.13. The version is printed in the log
+line at the bottom of the window. If a menu looks different, the shape of the interface -
+left panel loads data, right panel controls what you see - is still the same.*
+
+## The interface
+
+| part | what it does |
+|---|---|
+| **Centre** (3D canvas) | the structure. Left-drag = rotate, right-drag = pan, scroll = zoom |
+| **Top** (sequence panel) | the sequence of the selected chain; hover highlights a residue in 3D, click zooms to it |
+| **Left panel** | loads data. The house icon at its top-left switches between **Home** (loading) and the **State Tree** (everything currently loaded) |
+| **Right panel** (*Structure Tools*) | **Components** (Polymer, Ligand, Water, Ion - each with an eye to hide it, a bin to delete it and a `...` *Actions* menu), **Quick Styles**, **Measurements**, **Superposition**, **Export** |
+| **Icon strip** right of the canvas | reset camera, screenshot, settings, and the arrow at the bottom = **selection mode** |
+
+Loading a structure: in the left panel under **Download Structure**, choose the **Source**
+(PDB, AlphaFold DB, SWISS-MODEL, URL, ...), type the identifier into **Id(s)** and press
+**Apply**. Local files go through **Open Files** just below. There are also direct links:
+[molstar.org/viewer/?pdb=4hhb](https://molstar.org/viewer/?pdb=4hhb) and
+[molstar.org/viewer/?afdb=P68871](https://molstar.org/viewer/?afdb=P68871).
+
+> From an RCSB entry page you reach the same viewer through **Explore in 3D** in the left
+> column of the Structure Summary page (*Structure*, *Sequence Annotations*,
+> *Validation Report*, *Ligand Interaction*).
 
 ---
 
-Now, familiarize yourself with the basic functions of zooming, rotating, and translating
-the structure, and resetting the camera:
--  Try scrolling the mouse to zoom the structure (when the mouse is in the structure
-window pane)?
--  What does moving the mouse around while left-clicking do to the structure?
--  What does moving the mouse around while right-clicking do to the structure?
--  What does the Reset Camera do to the view?
-- Try to click on a residue in the sequence panel. What happens in the 3D view?
-- Click on part of the structure in the 3D view. What happens in the sequence panel? Click on the same residue again. See what happens.
-- Click on the empty space in the 3D view.
-- Focus on Ligands.
+### Exercise 10.2 - Looking at haemoglobin
 
----
+#### a) Getting around
 
-### Top horizontal toolbar
+1. Open [https://molstar.org/viewer/](https://molstar.org/viewer/) and load PDB entry `4HHB`
+   (Download Structure, Source `PDB`, Id `4hhb`, Apply).
+2. Try it out: rotate with the left button, pan with the right button, zoom with the wheel.
+   Find the **Reset Camera** icon (the circular arrow, top right of the canvas) and use it.
+3. Hover over a residue in the sequence panel at the top - it lights up in 3D, and its name
+   and number appear at the bottom right of the canvas. Click it: the view zooms in.
+4. Click somewhere empty in the 3D view to clear the focus.
+5. In the **Components** list on the right, click the eye next to **Water** to hide the water
+   molecules, then next to **Ion**. Which ions are in this structure?
+6. Hide **Polymer** so only the ligands remain. How many haem groups are there, and how are
+   they arranged? Switch the polymer back on.
 
-The top horizontal toolbar can be used to switch between loaded structures and sequences of individual chains (A, B, C, D) or ligands.
+#### b) Colouring by property
 
-### Hiding/showing components
-In the right control panel, you can hide/show components of the structure by clicking on the "eye" icon next to each component in the Components list.
-- Try hiding the water molecules. What happens to the structure in the 3D view?
-- Hide/show ions - what ions are present in this structure?
-- Try hiding the protein chains.
+The `...` button of a component (*Actions*) is where almost everything happens:
+**Add Representation**, **Set Coloring**, **Modify by Selection**.
 
-
-### Selection & Styling
-
-- Activate Selection Mode - Click the Arrow Cursor icon (Toggle Selection Mode) at the left part of the 3D canvas.
-- Click on residues in the 3D view or the Sequence Panel to select them.
-- To clear a selection, click on any empty white space in the background.
-- Select Specific Entities (e.g., chains, residues).
-- ![img1.png](../data/img1.png)
-
-#### Example of styling:
-
-- Select one "Heme" group.
-- With an item selected (e.g., a Heme group), go to the Selection Menu and click the 3D box icon (Representations).
-- Choose a style like "Spacefill" to see its volume.
-- Click "Create Component". This creates a new item in the Right Panel that you can control independently.
-- Change Color - with your new component created, click the Paintbrush icon in the Selection Menu.
-- Choose a color (e.g., Yellow) to apply it to your selection.
-![img2.png](../data/img2.png)
-
-#### Coloring based on properties - example of coloring based on hydrophobicity:
-
-On the right-hand menu, in the "Polymer" subsection, click on the "Action" button,
-which is the three-dots in a row.
-- Click on "Set Coloring."
-- Click on "Residue Property."
-- Click on "Hydrophobicity."
-- In this rendering, the most hydrophobic amino acids (or residues) will be green, and the
-most hydrophilic amino acids will be red.
+7. On the **Polymer** component: `...` -> **Set Coloring** -> **Chain Property** ->
+   **Polymer Chain Id**. You now see the four chains of the tetramer in four colours.
+8. Change it to **Set Coloring** -> **Residue Property** -> **Secondary Structure**.
+   Haemoglobin is an all-alpha protein - do you see any beta strands at all?
+9. Change it to **Residue Property** -> **Hydrophobicity** (green = hydrophobic,
+   red = hydrophilic). Where are the hydrophobic residues: on the surface or inside?
+10. Try **Residue Property** -> **Accessible Surface Area**. Compare with the previous
+    picture: are the two answers related?
 
 ![img3.png](../data/img3.png)
 
-Test also other properties:
-- Molecule type
-- Secondary structure
-- Sequence ID (this will color based on N to C terminus orientation)
-- Chain Property/chain ID
+#### c) The sickle cell position
 
-### Hydrophobicity on membrane proteins
+11. In the sequence panel, use the **Chain** drop-down at the top to switch to a **beta**
+    chain (chain B). Remember from exercise 10.1: the sickle cell mutation is Glu at position
+    **6** in PDB numbering.
+12. Click residue **GLU 6** in the sequence panel. Where does it sit - buried in the core, or
+    on the outside of the molecule?
+13. Switch on **selection mode** (the arrow icon at the bottom of the icon strip), set the
+    granularity drop-down to **Residue**, and click Glu 6 in the 3D view. With the residue
+    selected, use the selection toolbar at the top to give it its own representation
+    (the cube icon -> **Ball & Stick**) and a colour (the brush icon).
 
-- Explore the coloring by hydrophobicity on a membrane protein structure, such as Human cannabinoid receptor CB2 - PDB accession `5ZTY`.
-- Can you identify the transmembrane regions based on the hydrophobicity coloring?
+![img1.png](../data/img1.png)
+![img2.png](../data/img2.png)
 
+14. Now picture a valine there instead - a small, greasy side chain on the surface of a
+    protein that is present in red blood cells at a concentration of about 330 g/l. That is
+    the entire molecular basis of sickle cell disease.
 
-### Viewing amino acid side chains
+#### d) Experimental structure versus prediction
 
-- Find PDB `1DXZ` entry, which is the M2 Transmembrane Segment of the Nicotinic Acetylcholine Receptor Alpha-Subunit.
-- Which amino acids are ~1 turn away from Met 243?
-- Identify Met 243 in the 3D view or in the sequence view.
-- When hovering over an amino acid letter, a textbox with the amino acid name and number will appear at the bottom right of the application window.
-- When clicking on "M", all of the side chains within 5 Å will appear. Identify the amino acids that are one turn away from Met 243.
-- Note: alpha-helix has 3.6 residues per turn, so one turn away is ~4 residues away in the sequence.
+15. Keep 4HHB loaded. Go back to **Home** (house icon, top left), set **Source** to
+    **AlphaFold DB**, type `P69905` (haemoglobin **alpha**) into Id(s) and press **Apply**.
+    The model loads coloured by pLDDT - dark blue is very high confidence.
+16. A new **Superposition** section appeared in the right panel. Click **UniProt**:
+    Mol* matches the two structures by their UniProt residue numbering and superposes them.
+17. Read the bottom log line: what RMSD did it report? (RMSD = root mean square deviation,
+    the average distance between matched atoms after the best possible fit. Below ~1 A for a
+    small protein means "the same structure".)
+18. On the AlphaFold model (in the **State Tree** on the left: `AF-P69905-F1` -> Model ->
+    Polymer), set the colouring back and forth between pLDDT and something else:
+    `...` -> **Set Coloring** -> **Validation** -> **pLDDT Confidence**. This entry only
+    exists for predicted models - experimental structures offer *Geometry Quality* and
+    *Density Fit* instead.
+19. Where do the two structures differ most? Is that where the model said it was unsure?
 
+#### e) Make one good figure
 
-### Viewing molecular surfaces
+20. Clean up: hide water and ions, keep the polymer as **Cartoon**, keep the haems as
+    **Ball & Stick** or **Spacefill** in a contrasting colour.
+21. Try the **Quick Styles** buttons in the right panel (*Default*, *Cartoon*, *Spacefill*,
+    *Surface*, and *Illustrative*). *Illustrative* gives the flat, textbook-like look.
+22. Open the settings icon in the right icon strip to adjust background and lighting.
+23. Export the picture with the **Screenshot / State** icon (camera, in the right icon strip).
+    Save it - you will need a figure like this for the homework.
 
-Load crystal structure of the hexameric anti-microbial peptide channel dermcidin (PDB ID: `2YMK`). Inspect the interior surface of the channel. Is the channel interior hydrophobic or hydrophilic? Is the interior hollow or filled with atoms?
+![img4.png](../data/img4.png)
+![img5.png](../data/img5.png)
+![img6.png](../data/img6.png)
 
-Go to the RCSB PDB (https://www.rcsb.org) and search for the PDB ID `2Y5T`.
+<details><summary>Solution</summary>
 
-- How many alpha helices are visible in the structure?
-- Change the Polymer coloring to "Hydrophobicity."
-- Rotate the structure until you can see down the central channel.
-- Do the non-polar residues (amino acids) point towards the inside or outside of the
-channel, and what about the polar residues?
-- In default ribbon representation, you do not see the actual surface of the channel; the space is empty but in reality it is filled with side chains of amino acids. To see the actual surface, we need to add Molecular Surface representation.
-   - First, click on the "Action" button for the "Polymer" settings.
-   - Then, click on "Add Representation."
-   - Click on "Molecular Surface."
-   - Rotate the structures.
-   - Add the same coloring by hydrophobicity to the surface representation.
-   - Is the central channel occluded or open?
-   - Zoom into the channel and inspect the surface.
+**a)** 4HHB contains two phosphate ions (PO4) besides the four haems; the four haem groups sit
+in four separate pockets, one per chain, roughly at the corners of the tetramer.
 
-Note: Individual representations can be hidden/shown by clicking the "eye" icon next to each representation in the right control panel.
+**b)** The hydrophobic residues are concentrated in the interior of each subunit and at the
+interfaces between subunits; the surface is mostly polar and charged. This is the hydrophobic
+effect, and it is why the two colourings (hydrophobicity and accessible surface area) look
+like photographic negatives of each other. Secondary structure colouring shows helices only -
+haemoglobin is the classic all-alpha globin fold, with no beta sheet at all.
 
+**c)** Glu 6 of the beta chain is fully surface-exposed, on the outside of the molecule, far
+from the haem. Nothing about the single molecule looks broken when it becomes Val - which is
+exactly why AlphaMissense called it benign in exercise 10.1, and why the disease mechanism is
+polymerisation between molecules rather than loss of function within one.
+
+**d)** Superposing the AlphaFold model of the alpha chain on 4HHB gives an RMSD of about
+**0.3 A** - the prediction is as close to the crystal structure as two crystal structures of
+the same protein typically are from each other. The differences that remain are at the chain
+termini, which is where pLDDT is lowest. Note what the prediction does *not* give you: there
+is one chain, not the alpha2-beta2 tetramer, and there is no haem - and without the haem,
+haemoglobin does not transport anything. A prediction gives you a fold, not a functioning
+molecule.
+
+</details>
+
+---
+
+## Optional exercises
+
+Do these if you finish early, or at home.
+
+### Hydrophobicity of a membrane protein
+
+Load PDB `5ZTY` (human cannabinoid receptor CB2) and colour the polymer by hydrophobicity.
+Can you see the belt of hydrophobic residues that sits in the lipid bilayer? Compare with
+haemoglobin, a soluble protein.
+
+### Side chains and helical geometry
+
+Load PDB `1DXZ` (M2 transmembrane segment of the nicotinic acetylcholine receptor). Find
+Met 243 in the sequence panel and click it: Mol* shows the side chains within 5 A. An alpha
+helix has 3.6 residues per turn, so the residues "one turn away" are about 4 apart in
+sequence - which residues are they, and do they really come out next to Met 243 in space?
+
+### Molecular surfaces - is a channel really a hole?
+
+Load PDB `2Y5T` (or `2YMK`), the hexameric dermcidin channel.
+
+- How many helices form the channel?
+- Colour by hydrophobicity and look down the central axis. Do the non-polar residues point
+  into the channel or out of it?
+- The cartoon makes the channel look empty. Add a real surface: Polymer `...` ->
+  **Add Representation** -> **Molecular Surface**, and colour that by hydrophobicity too.
+  Is the channel still open?
 
 ### Non-covalent interactions
 
-- Load PDB entry `2BEG`.
-- Under the "Chain" option (See Figure 3), choose chain A.
-- From the structure window, click on D 23.
-- When clicking on D23, all of the side chains within 5 Å will appear.
-- Rotate this structure to obtain a good view of the side arm of D23.
-- The side arm of D23 is interacting with which amino acid, and from which chain?
-- Inspect the interaction between chain A and other chains. What types of non-covalent interactions can you identify?
-- Are beta-sheets in parallel or anti-parallel arrangement?
+Load PDB `2BEG` (amyloid-beta fibril). Choose chain A in the sequence panel and click Asp 23.
+Which residue does its side chain interact with, and in which chain? Are the beta strands
+parallel or antiparallel?
 
+### A publication figure: the leucine zipper
 
-### Superpose the structures - Align two different structures to compare them.
-Structural alignment can be used to directly compare different 3D "states" of a protein – for example, an experimental structure vs. an AlphaFold model, or an apo protein vs. the same protein bound to a cofactor. By superposing these structures, we can see which parts of the fold are conserved and which regions move, rearrange, or only appear upon binding. This reveals how binding, mutations, or different conditions change the protein's shape, and helps connect structure to function.
+Load PDB `1DGC` (GCN4 bZIP transcription factor bound to DNA). The leucine zipper is the
+coiled coil where two helices pack together through a stripe of leucines.
 
----
-
-Compare `4HHB` PDB structure with AlphaFold model `AF-P69905-F1` of the same protein.
-
-- Go to [molstar.org](https://molstar.org/)
-- In the left control panel use Download Structure option to load PDB structure `4HHB`
-- Next, use a Download Structure option again to load AlphaFold model `AF-P69905-F1`
-- What is the difference between the two structures?
-- Set coloring of Polymer to Model Index to distinguish between the two structures.
-- Are the structures aligned?
-- To align the two structures:
-   - Switch to selection mode (arrow symbol), set selection mode to "Chain" (to toolbox)
-   - Select AlphaFold chain and one of alpha subunits from PDB structure
-   - In the right control panel, click on Superposition and select "Chain"
-   - Click "Superpose"
-- Check the alignment statistics in the bottom log panel - What is the RMSD between the two structures?
-- Root Mean Square Deviation (RMSD) is a measure of the average distance between atoms of superimposed proteins. A lower RMSD indicates a better alignment.
-- Add additional representation to aligned chains so we can see the differences in side chains.
-
-### Create a visually informative representation of a leucine zipper domain.
-
-Visualizing a leucine zipper and highlighting its leucine and valine residues helps turn the idea of a “coiled-coil with a hydrophobic core” from an abstract concept into something you can clearly see. Showing these side chains packed together inside the helix makes it easier to understand how the structure is stabilized and why certain positions matter. Cleaning up the view and exporting a clear image also gives a practical example of how to create simple, publication-ready figures that communicate this principle effectively.
-
-- Structure: PDB ID 1DGC (GCN4 bZIP bound to ATF/CREB site DNA). It is a basic leucine zipper (bZIP) transcription factor forming a coiled-coil leucine zipper dimer with DNA.
-- The leucine zipper is the dimerization domain: two alpha-helices from different chains pack together, with leucine residues forming a hydrophobic stripe along each helix.
-- We will visualize the hydrophobic core of this coiled-coil by highlighting Leu and Val residues.
----
-
- - Loading 1DGC in Mol*:
-   - Go to [molstar.org](https://molstar.org/).
-   - In the left control panel use Download Structure option to load PDB structure `1DGC`.
- - Hiding solvent and ions: if water molecules and ions are present in the structure, hide them to declutter the view. This is common in crystallographic structures.
-- Simplify representations:
-  - For protein chains: set the main representation to Cartoon (if not already).
-  - For DNA: Use Molecular Surface (optional).
-- Identify Leu and Val residues in both chains:
-  - In selection mode, set the selection type to "Residue."
-  - Identify and select Ile, Leu and Val residues in both chains. You can use the sequence panel or click directly on residues in the 3D view.
-- Change the representation of selected residues to Ball & Stick or Spacefill to highlight them.
-- Change the color of these residues to a distinct color (e.g., yellow) to make them stand out against the rest of the structure.
-  - In the corresponding "Ball & Stick" representation, set color to "Miscellaneous/Uniform".
-  - Then use three dots "Action" button to set the color to yellow.
-
-![img4.png](../data/img4.png)
-  - Adjust the View, Background, and Lighting:
-    - Adjust the camera angle to get a clear view of the leucine zipper interface.
-    - Set the background and lighting - use Settings / Controls Info.
-
-    ![img5.png](../data/img5.png)
-
-- When you're satisfied with the view, export the image with Screenshot option.
-
-![img6.png](../data/img6.png)
-
+- Hide water and ions; protein as Cartoon, DNA as Molecular Surface.
+- In selection mode with granularity **Residue**, select the Leu, Ile and Val residues of both
+  helices, give them a **Ball & Stick** or **Spacefill** representation and a uniform colour
+  (yellow works well).
+- Turn the structure until you look along the coiled coil and the hydrophobic core is visible.
+- Adjust lighting, then export the picture.

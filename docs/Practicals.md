@@ -143,10 +143,16 @@ Introduction slides for Exercise 3 (weeks 5-7): [assembly_intro.pdf](./slides/as
   - [Exercies 3 - Origin of HIV](./origin_of_hiv.md)
 
 # Week 10 (Nov 30)
-- [Uniprot, PDB, AlphaFoldDB](./pdb_database.md)
-- [Mol* Viewer](./molstar.md)
-- [Using structure prediction](./epitope_selection_exercise.md)
-- [Example of using AlphaFold server](AlphaFold3_example.md)
+
+## Structural bioinformatics
+  - Introduction and solutions: [structure_intro.pdf](./slides/structure_intro.pdf) - how to read a structure, what pLDDT and PAE mean, and the solutions
+  - [Exercise 10.1 - From a sequence to a structure](./pdb_database.md#exercise-101---from-a-sequence-to-a-structure) - UniProt, PDB, AlphaFold DB, validation metrics, AlphaMissense
+  - [Exercise 10.2 - Looking at haemoglobin](./molstar.md#exercise-102---looking-at-haemoglobin) - Mol* viewer: components, colouring, superposition, figure export
+  - [Exercise 10.3 - Fold a protein, then test the model](./structure_prediction.md#exercise-103---fold-a-protein-then-test-the-model) - ESMFold from the terminal, comparison with AlphaFold and with the crystal structure, structure search with Foldseek
+
+### Homework
+  - [Exercise 10.4 - Where would you aim an antibody?](./epitope_selection_exercise.md#exercise-104---where-would-you-aim-an-antibody) - assessed: epitope selection on the Nipah virus glycoprotein
+  - [Exercise 10.5 - A GPCR and its partner, step by step](./AlphaFold3_example.md#exercise-105---a-gpcr-and-its-partner-step-by-step) - optional bonus: AlphaFold 3 complexes, ligands and phosphorylation
 
 # Week 11
 - Credit test

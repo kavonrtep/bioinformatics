@@ -1,106 +1,158 @@
-## Core Examples (For the Whole Practical)
+# Protein structure databases - UniProt, PDB, AlphaFold DB
 
-### Hemoglobin Subunit Alpha (HBA1/HBA2)
+Introduction slides: [structure_intro.pdf](./slides/structure_intro.pdf)
 
-- **UniProt:** P69905 – human hemoglobin alpha, length 142 aa. [UniProt](https://www.uniprot.org/uniprotkb/P69905/entry)
-- **RCSB PDB:**
-  - **4HHB** – human deoxyhemoglobin tetramer, 1.74 Å, no mutations. [RCSB PDB](https://www.rcsb.org/structure/4HHB)
-  - **2HHB** – also human deoxyhemoglobin, classic textbook structure, 1.74 Å. [RCSB PDB](https://www.rcsb.org/structure/2HHB)
-  - **1A01** – human hemoglobin mutant (Val β1→Met, Trp β37→Ala). [RCSB PDB](https://www.rcsb.org/structure/1A01)
+One protein runs through the whole practical: **human haemoglobin**. It is an old friend of
+structural biology (the first protein structures ever solved were haemoglobin and myoglobin),
+it is small, and it is the textbook example of a disease caused by a single amino acid change.
 
-### β2-Adrenergic Receptor (ADRB2_HUMAN)
+Three databases answer three different questions:
 
-- **UniProt:** P07550 / ADRB2_HUMAN, 413 aa multipass GPCR. [UniProt](https://www.uniprot.org/uniprotkb/ADRB2_HUMAN)
-- Many partial X-ray and cryo-EM structures (e.g., 2R4R, 3P0G, 3SN6, etc.). [SWISS-MODEL](https://swissmodel.expasy.org/repository/uniprot/P07550)
+| database | question it answers | address |
+|---|---|---|
+| **UniProt** | what is this protein, what does it do, what is its sequence | https://www.uniprot.org/ |
+| **PDB** (RCSB / PDBe) | which 3D structures were **measured** experimentally | https://www.rcsb.org/ , https://www.ebi.ac.uk/pdbe/ |
+| **AlphaFold DB** | what does the **predicted** structure look like, and how much of it can be trusted | https://alphafold.ebi.ac.uk |
 
+The two proteins used below:
 
-## Used Databases and Resources
-
-- **UniProt** = sequence & function. The UniProt site is: [https://www.uniprot.org/](https://www.uniprot.org/)
-- **PDB** = 3D structure archive. The RCSB site is: [https://www.rcsb.org/](https://www.rcsb.org/)
-- **PDBe** = PDB in Europe: [https://www.ebi.ac.uk/pdbe/](https://www.ebi.ac.uk/pdbe/)
-- **AlphaFold DB** = predicted structures: [https://alphafold.ebi.ac.uk](https://alphafold.ebi.ac.uk)
+- **P69905** - haemoglobin subunit alpha, 142 aa
+- **P68871** - haemoglobin subunit beta, 147 aa (the sickle cell mutation sits in this chain)
 
 ---
 
-## Linking UniProt to PDB Structures
+### Exercise 10.1 - From a sequence to a structure
 
-### From UniProt P69905 to PDB Structures
+#### a) UniProt: the protein entry
 
-1. Go to UniProt: [https://www.uniprot.org/](https://www.uniprot.org/)
-2. In the search box, type `P69905` and press Enter.
-3. Click the "Hemoglobin subunit alpha – H. sapiens" entry: [UniProt](https://www.uniprot.org/uniprotkb/P69905/entry)
-4. In the left menu (or sections tabs), locate and click "Structure".
-5. Scroll through the PDB structures section:
-   - Note the long list of PDB IDs mapped to this UniProt entry (hundreds of structures).
-   - Identify 2HHB and 4HHB in that list.
-6. Check the sequence length in UniProt: it should be 142 amino acids.
+1. Go to [UniProt](https://www.uniprot.org/) and search for `P68871`. Open the entry
+   [HBB_HUMAN](https://www.uniprot.org/uniprotkb/P68871/entry).
+2. Read the header: what is the length of the sequence? Which gene codes for it?
+3. Open the **Disease & Variants** section. Find the entry for **sickle cell disease**.
+   Which amino acid is exchanged for which, and at which position?
+4. Open the **Structure** section. It lists:
+   - experimental structures from the PDB (there are hundreds for haemoglobin),
+   - a predicted structure from AlphaFold DB.
+   Note the **Positions** column: many PDB chains do not cover the whole sequence.
 
-### Chain Mapping & Coverage
+> **Numbering trap.** UniProt counts the sequence as it is translated, starting with the
+> initiator methionine. Crystallographers number the **mature** protein, after the Met is cut
+> off. So the sickle cell position is residue **7** in UniProt and residue **6** in the PDB
+> files. Whenever you compare a database position with a structure, check which of the two
+> numbering systems you are in.
 
-7. Still in the Structure section for P69905:
-   - Not all PDB structures cover the full length of the protein (often due to disordered tails being cleaved for crystallization).
-   - Observe that the PDB chains often cover only residues 2–142 of the UniProt sequence (the initiator Met is typically missing in the crystallized protein).
-   - Note distinct sources of structures - primary is PDB, others are modeled or predicted (e.g., AlphaFold).
-   - Inspect also Resolution and Chain columns. Note identifiers used in PDB - four letter codes (e.g., 2HHB).
+#### b) PDB: experimental structures
 
-### ADRB2_HUMAN in UniProt
-
-8. In a new tab, search UniProt for ADRB2_HUMAN or simply `P07550`. [UniProt](https://www.uniprot.org/uniprotkb/ADRB2_HUMAN)
-9. Open the "Subcellular location" section:
-   - Confirm it is a multi-pass membrane protein (GPCR) embedded in the plasma membrane.
-10. Check "Length" in the entry header: it should be 413 aa.
-11. Open the "Structure" section:
-    - Note that many PDB structures cover only residues approx. 29–340, not the full 413 aa.
-
-### AlphaFold Models from UniProt
-
-12. In the UniProt `P69905` page [UniProt](https://www.uniprot.org/uniprotkb/P69905/entry), look for links to AlphaFold DB in "3D structure databases":
-    - Open the AlphaFold model for P69905. You should see average pLDDT ~98 ("Very high") over 142 residues. [AlphaFold](https://alphafold.ebi.ac.uk/search/text/P69905)
-13. Do the same for `P07550` (ADRB2) in AlphaFold DB:
-    - Observe that transmembrane helices have high confidence (high pLDDT), whereas some termini and loops show lower confidence. [AlphaFold](https://alphafold.ebi.ac.uk/entry/P07550)
-    - Check also the Predicted Aligned Error (PAE) plot to see which regions are predicted with high accuracy relative to each other.
-    - Use the mouse to select blocks in the PAE plot to highlight corresponding regions in the 3D model.
-
----
-
-## Getting Familiar with the PDB (RCSB)
-
-### Searching the PDB
-
-1. Go to the RCSB PDB homepage: [https://www.rcsb.org/](https://www.rcsb.org/)
-2. In the search bar, use UniProt ID `P69905` to search for hemoglobin alpha structures.
-   - Note: You will get different results if you search `P69905` in "all fields" versus "Accession codes only".
-   - If you search in all fields, you will get a list of structures which you can further filter, for example, by experimental method or resolution.
-   - If you click on "Accession codes only", you will get a list of PDB IDs which are mapped to this UniProt entry and alignment to this entry.
-3. Explore the results in Sequence Alignment view, Structural Feature view, and Group Summary view.
-4. Do the same search for ADRB2_HUMAN (UniProt ID `P07550`) and explore the results.
-   - Specifically compare Sequence Alignment with Alignment view in P69905 search.
-   - Note that in ADRB2_HUMAN many structures cover only part of the sequence.
-5. Try a similar search but in PDBe database: [https://www.ebi.ac.uk/pdbe/](https://www.ebi.ac.uk/pdbe/)
-   - Use Advanced search with UniProt ID `P69905`, compare results.
-   - In PDBe it is easy to sort by **resolution** and **quality** metrics.
-
-
-## Structure Validation Metrics
-
-1. Compare validation metrics for 1A01 and 4HHB - open both PDB entries.
-2. Check the following metrics:
-   - Resolution
-   - R-free
-   - Ramachandran outliers
+5. Go to [RCSB PDB](https://www.rcsb.org/) and open entry **4HHB**
+   ([link](https://www.rcsb.org/structure/4HHB)) - human deoxyhaemoglobin, solved by Max Perutz's
+   group and deposited in 1984.
+6. From the Structure Summary page, record:
+   - the experimental **Method** and the **Resolution**,
+   - how many chains the structure has and what they are (look at *Macromolecules*),
+   - which ligands are present (look at *Small Molecules*).
+7. Now open **1A01** ([link](https://www.rcsb.org/structure/1A01)), a mutant haemoglobin from 1998
+   at a similar resolution, and compare the **wwPDB Validation** slider box on both pages:
    - Clashscore
-3. Open the Validation 3D Report for each structure.
-4. Inspect validation metrics also in PDBe database: [https://www.ebi.ac.uk/pdbe/](https://www.ebi.ac.uk/pdbe/)
-   - Use the "Model Quality" tab.
+   - Ramachandran outliers
+   - Sidechain outliers
+   - R-work / R-free (in the *Experimental Data Snapshot*)
 
-## Sequence Annotation Viewer in RCSB
+   Which of the two structures is better? Is the better structure the one with the better
+   resolution?
 
-Open PDB entry 4HHB and explore by clicking on "Sequence annotation".
+8. Search the PDB for `P68871` and compare what you get when you search in **all fields**
+   against **Accession codes only** (the suggestion drop-down offers both). Sort the results by
+   resolution. How many structures are there?
 
-The Sequence Annotations Viewer provides graphical summaries of PDB protein biological and structural features and their relationships with UniProtKB entries:
+#### c) AlphaFold DB: the predicted structure
 
-- A white circle over the start (or end) of a block indicates that the feature in its original reference does not start (or end) in that position but before (or after).
-- A dashed line between blocks indicates that in the original reference the feature is connected and therefore a sequence insertion has occurred.
-- Sequence Annotations Viewer will display the full range of available features (structural and biological annotations) and the alignments between Polymer Instances (chains) and UniProtKB sequences.
-- Tooltips appear when the cursor is hovering over a specific feature in the Sequence Annotations Viewer.
+9. Open the AlphaFold entry for haemoglobin beta:
+   [https://alphafold.ebi.ac.uk/entry/P68871](https://alphafold.ebi.ac.uk/entry/P68871).
+10. The model is coloured by **pLDDT**, the model's own confidence in each residue
+    (0-100: dark blue = very high, light blue = confident, yellow = low, orange = very low).
+    Which parts of haemoglobin beta are less confident, and why might that be?
+11. Open the **PAE** (Predicted Aligned Error) plot. pLDDT says "is this residue placed well
+    locally"; PAE says "if I look at the structure from residue *i*, do I know where residue *j*
+    is". Drag a box over part of the plot to highlight the corresponding part of the 3D model.
+12. Compare with a harder protein: the beta-2 adrenergic receptor
+    [P07550](https://alphafold.ebi.ac.uk/entry/P07550), a membrane receptor of 413 aa.
+    Where is the model confident, and where does it essentially say *"I don't know"*?
+
+#### d) AlphaMissense: does the model know the disease?
+
+The AlphaFold entry page also carries **AlphaMissense** predictions: for every position, the
+predicted effect of changing that amino acid into each of the other 19.
+
+13. Back on the [P68871 entry](https://alphafold.ebi.ac.uk/entry/P68871), open the
+    **Annotations** tab and switch on the AlphaMissense heatmap.
+14. Find position **7** (remember the numbering trap: this is the sickle cell position, beta-6
+    in the structure papers) and read off what AlphaMissense predicts for **Glu to Val**.
+15. Sickle cell disease is one of the best-documented genetic diseases in human medicine.
+    Did the prediction get it right? Before looking at the solution, think about *what the
+    predictor is actually asked to predict*.
+
+<details><summary>Solution</summary>
+
+**a)** HBB is 147 aa (UniProt numbering, with the initiator Met). Sickle cell disease:
+Glu to Val, UniProt position 7 = position 6 of the mature beta chain. The haemoglobin
+variant is called HbS.
+
+**b)** Validation of the two entries:
+
+| | 4HHB (1984) | 1A01 (1998) |
+|---|---|---|
+| resolution | 1.74 A | 1.80 A |
+| R-work / R-free | 0.135 / not reported | 0.169 / 0.223 |
+| clashscore | **142.3** | **3.65** |
+| Ramachandran outliers | 1.24 % | 0.00 % |
+| sidechain outliers | 9.52 % | 8.70 % |
+
+4HHB has the better resolution and the lower R-work, and is the worse model: a clashscore of
+142 means atoms are pushed into each other all over the structure. It was refined in 1984,
+before modern geometry restraints, and before R-free existed - an R-work with no R-free cannot
+tell you whether the model was over-fitted to the data. **Resolution is an attribute of the
+experiment, not a certificate of model quality.** Always read the validation box as well.
+
+4HHB has four protein chains (two alpha, two beta - haemoglobin is an alpha2-beta2 tetramer),
+four HEM ligands (the haems carrying the iron that binds oxygen) and water molecules.
+
+**c)** Haemoglobin beta is predicted with very high confidence almost everywhere (average
+pLDDT 97): it is a small, compact, all-helical protein with thousands of known homologues.
+Only the first and last few residues drop, because chain ends are flexible.
+
+ADRB2 is the opposite case: the seven transmembrane helices are confident, while the long
+C-terminal tail and the third intracellular loop are yellow and orange. These regions are not
+badly predicted so much as genuinely disordered - they have no single structure to predict.
+The PAE plot shows the same thing: low error inside the helical bundle, high error between the
+bundle and the tail, meaning the model does not know where the tail sits relative to the rest.
+
+**d)** AlphaMissense scores Glu7Val at **0.22 - "likely benign"**. For the most famous
+pathogenic point mutation in human genetics.
+
+This is not a bug, it is the definition of the task. AlphaMissense predicts whether a
+substitution **damages the protein molecule**: breaks the fold, destroys the active site,
+destabilises it. Position 6 of the beta chain is on the **surface**, far from the haem, and
+replacing a glutamate with a valine there leaves the fold perfectly intact - a single HbS
+molecule works more or less normally. The disease comes from something the predictor was never
+asked about: the new hydrophobic patch on the surface makes deoxygenated molecules **stick to
+each other** and polymerise into fibres that deform the red blood cell. It is a pathology of
+the assembly, not of the molecule.
+
+Compare: AlphaMissense scores the buried positions of the same protein as pathogenic without
+difficulty. The lesson for the rest of the practical: these tools are very good at the question
+they were trained on, and silent about every other question. Knowing which is which is your
+job, not theirs.
+
+</details>
+
+---
+
+### Optional - the same work in PDBe
+
+The European mirror of the PDB, [PDBe](https://www.ebi.ac.uk/pdbe/), presents the same data
+differently and is often easier for sorting and filtering:
+
+- search for `P68871`, then use the facets on the left to filter by resolution and method,
+- open 4HHB and look at the **Structure analysis** / quality pages,
+- PDBe-KB aggregates everything known about one UniProt entry across all its structures:
+  [https://www.ebi.ac.uk/pdbe/pdbe-kb/proteins/P68871](https://www.ebi.ac.uk/pdbe/pdbe-kb/proteins/P68871)
