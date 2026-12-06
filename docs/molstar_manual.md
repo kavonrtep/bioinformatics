@@ -1,8 +1,10 @@
 # Mol* — a step-by-step manual
 
-This is the written companion to the Mol* video series. It covers the same ground in the same
-order, so you can either watch a part and then do it, or ignore the videos completely and
-work straight through this document. Every menu path here was checked by clicking it.
+A step-by-step guide to Mol*, the molecular viewer built into the Protein Data Bank, PDBe and
+the AlphaFold database. Work through it from the top and you will have used everything the
+program is normally used for; or jump to the one section you need - each starts by loading its
+own structure and assumes nothing from the others except the basics in section 1. Every menu
+path here was checked by clicking it.
 
 - Viewer: [https://molstar.org/viewer/](https://molstar.org/viewer/) — nothing to install
 - Official docs: [https://molstar.org/viewer-docs/](https://molstar.org/viewer-docs/)
@@ -99,7 +101,7 @@ and look:
 | ![Cartoon](./img/molstar/p1-cartoon.png) | **Cartoon** — a ribbon that does not exist at all. It is a diagram, and the only one of the three in which you can see how the protein is built. |
 
 The red blobs in the first two are the crystal waters, drawn at their real size along with
-everything else. Part 2 shows how to get rid of them.
+everything else. Section 2 shows how to get rid of them.
 
 None of them is the right one. Choosing between them on purpose is the next section.
 
@@ -256,7 +258,7 @@ mutations in treated patients land exactly here.
 > **Surrounding Residues keeps the chain it grew from.** If you grow from a whole chain and want
 > only the *other* chain's contacts, click that chain a second time to take it back out, and
 > then use **Intersect Selection** → **Type** → **Protein** to drop the waters, ions and sugars
-> that are also within 5 Å. Part 7 does exactly this.
+> that are also within 5 Å. Section 7 does exactly this.
 
 ### The catalytic residues
 
@@ -351,7 +353,7 @@ Green is greasy, orange and red are water-loving. A broad green band covers the 
 molecule, and the polar orange-red surface is at the ends — most obviously the extracellular
 face at the top, around the selectivity filter. That green band is the part inside the lipid
 bilayer, about 30 Å of it, which is the thickness of a membrane. No membrane was in the crystal. The protein is simply shaped like something that belongs in one — compare
-haemoglobin in part 2, which had almost no greasy surface anywhere.
+haemoglobin in section 2, which had almost no greasy surface anywhere.
 
 6. Finally, hide the **Polymer** with its eye. Both the cartoon and the surface go, leaving the
    ions. Hiding does not re-frame the camera, so zoom in.
@@ -568,7 +570,7 @@ the arrangement the crystal symmetry says the real particle has — built for yo
 from one plant cell to the next, built from one protein repeated. Nothing in the cell designed
 that symmetry; it falls out of identical pieces fitting together in the only way they can.
 
-Same program, same buttons: 76 residues in part 1 and a whole capsid here. Turning it will be
+Same program, same buttons: 76 residues in section 1 and a whole capsid here. Turning it will be
 slow on a lab machine — that is your graphics card, not a mistake.
 
 ---

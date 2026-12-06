@@ -232,8 +232,9 @@ ASM_2 are offered.)
 The non-polar residues point **outwards**, into the lipid, and the lining of the channel is polar
 and charged - the opposite way round from a soluble protein, and the reason the thing conducts
 ions at all. The surface confirms there is a real lumen running the length of the bundle, much
-narrower than the cartoon suggests but continuous, unlike the potassium channel in part 4 of the
-video series, whose filter is closed except for the ions sitting in it. Dermcidin kills bacteria
+narrower than the cartoon suggests but continuous - unlike the potassium channel `1BL8` in
+section 4 of [molstar_manual.md](./molstar_manual.md), whose filter is closed except for the ions
+sitting in it. Dermcidin kills bacteria
 exactly this way: a hole in the membrane that lets ions leak out.
 
 The ions are **twelve zinc ions**, sitting at the contacts between the peptides. They are not
