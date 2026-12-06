@@ -1,0 +1,31 @@
+p1-cartoon	Quick Styles > Cartoon: a ribbon through the backbone
+p1-interface	1UBQ as it arrives: left panel, canvas, right panel
+p1-sequence-panel	Lys 48 clicked in the sequence strip
+p1-spacefill	Quick Styles > Spacefill: every atom at its real size
+p1-surface	Quick Styles > Surface: the boundary a water molecule could reach
+p2-cartoon-spacefill	cartoon protein, spacefill haems
+p2-chain-id	coloured by Polymer Chain Id: four chains, four colours
+p2-components	4HHB with water and ions hidden; the Components list
+p2-export	the Screenshot / State panel
+p2-haems	the four haem groups alone
+p2-hydrophobicity	hydrophobicity on a molecular surface: the outside is polar
+p3-binding-site	the 5 A shell as ball & stick, polymer hidden
+p3-catalytic-dyad	Asp 25 of both chains, given their own colour
+p3-distance	a distance measurement, in angstroms
+p3-ligand	indinavir in spacefill, in the tunnel between the two chains
+p3-selection-mode	selection mode on, the ligand selected
+p4-ions	potassium ions in single file in the selectivity filter
+p4-membrane-belt	hydrophobicity: the greasy band that sits in the bilayer
+p4-pore-cartoon	1BL8 down the four-fold axis: the cartoon's open hole
+p4-pore-surface	the same view with a molecular surface added
+p5-lid-closed	1AKE with its ligand, lids shut over the site
+p5-superposed	after Superposition > UniProt
+p5-two-structures	4AKE and 1AKE, each in its own crystal frame
+p6-af-vs-crystal	the prediction superposed on 4HHB
+p6-plddt	AF-P68871 as it arrives, coloured by pLDDT
+p6-set-coloring	Set Coloring > Validation > pLDDT Confidence
+p6-what-is-missing	4HHB alone: four chains, four haems, two phosphates
+p7-6m0j	ACE2 and the spike receptor-binding domain, one colour per chain
+p7-capsid	1CWP, the complete icosahedral assembly: 360 chains
+p7-contacts	the 21 spike residues within 5 A of ACE2
+p7-glycans	the Carbohydrate component in spacefill

@@ -8,7 +8,9 @@ installation. It is the default 3D viewer of both [RCSB PDB](https://www.rcsb.or
 servers use to show you their results. Learning it once pays off everywhere.
 
 - Standalone viewer: [https://molstar.org/viewer/](https://molstar.org/viewer/)
-- Manual: [https://molstar.org/viewer-docs/](https://molstar.org/viewer-docs/)
+- **Step-by-step manual for this course: [molstar_manual.md](./molstar_manual.md)** - every
+  menu path used below, with screenshots, and a list of the things that reliably confuse people
+- Official documentation: [https://molstar.org/viewer-docs/](https://molstar.org/viewer-docs/)
 
 *The instructions below were checked against Mol\* 5.13. The version is printed in the log
 line at the bottom of the window. If a menu looks different, the shape of the interface -
@@ -154,7 +156,8 @@ Do these if you finish early, or at home.
 
 Load PDB `5ZTY` (human cannabinoid receptor CB2) and colour the polymer by hydrophobicity.
 Can you see the belt of hydrophobic residues that sits in the lipid bilayer? Compare with
-haemoglobin, a soluble protein.
+haemoglobin, a soluble protein. Look at the **Ligand** component as well - not everything in
+it is biology. Which of those molecules do you think the cell actually has?
 
 ### Side chains and helical geometry
 
@@ -165,14 +168,17 @@ sequence - which residues are they, and do they really come out next to Met 243 
 
 ### Molecular surfaces - is a channel really a hole?
 
-Load PDB `2Y5T` (or `2YMK`), the hexameric dermcidin channel.
+Load PDB `2YMK`, the dermcidin channel - an antimicrobial peptide from human sweat that kills
+bacteria by punching a hole in their membrane.
 
-- How many helices form the channel?
+- How many helices form the channel? (Check the **Asm Id** in the right panel under
+  *Structure*: the file itself holds fewer chains than the particle does.)
 - Colour by hydrophobicity and look down the central axis. Do the non-polar residues point
   into the channel or out of it?
 - The cartoon makes the channel look empty. Add a real surface: Polymer `...` ->
   **Add Representation** -> **Molecular Surface**, and colour that by hydrophobicity too.
   Is the channel still open?
+- What are the ions in this structure, and where do they sit?
 
 ### Non-covalent interactions
 
@@ -191,3 +197,69 @@ coiled coil where two helices pack together through a stripe of leucines.
   (yellow works well).
 - Turn the structure until you look along the coiled coil and the hydrophobic core is visible.
 - Adjust lighting, then export the picture.
+
+---
+
+<details><summary>Solutions to the optional exercises</summary>
+
+**Hydrophobicity of a membrane protein (5ZTY).** Yes - the seven-helix bundle has a broad green
+band around its middle, roughly 30 A tall, with polar (red) surfaces above and below it. That is
+the part inside the bilayer, and haemoglobin has nothing like it: a soluble protein buries its
+greasy residues instead of showing them.
+
+Two things in this file are not biology. The entity is called *"G protein coupled receptor, T4
+lysozyme, G protein coupled receptor"*: the third intracellular loop has been replaced by T4
+lysozyme, a trick that makes receptors crystallise. The extra globular domain sticking out of the
+side is therefore not part of CB2, and it has no hydrophobic belt. The **Ligand** component holds
+the designed antagonist (AM10257) together with oleic acid, monoolein, PEG, HEPES and sulfate -
+the lipid and detergent the protein was crystallised in. Only the antagonist and the lipids mean
+anything, and the lipids only because they mark where the membrane was.
+
+**Side chains and helical geometry (1DXZ).** The entry is 20 NMR models of one 32-residue peptide,
+numbered **236-267** as in the full receptor, with the helix running from about 241 to 263. The
+residues that come out beside Met 243 in space are the ones three and four apart in sequence -
+Gly 240 and Glu 241 on one side, Ser 246 and Ile 247 on the other - not its sequence neighbours
+242 and 244, which point roughly 100 and 200 degrees around the helix. That is what 3.6 residues
+per turn means: i, i+3, i+4 and i+7 share a face of the helix, and a helix therefore has
+*stripes* of chemistry along it rather than patches. The next exercise is that idea again, in a
+protein where it does something.
+
+**Molecular surfaces - is a channel really a hole? (2YMK).** **Six** helices. The file itself
+holds three chains; the viewer loads *Assembly 1*, which is the hexamer the crystal symmetry
+implies - three antiparallel pairs of peptides. (Check **Structure > Asm Id**: both ASM_1 and
+ASM_2 are offered.)
+
+The non-polar residues point **outwards**, into the lipid, and the lining of the channel is polar
+and charged - the opposite way round from a soluble protein, and the reason the thing conducts
+ions at all. The surface confirms there is a real lumen running the length of the bundle, much
+narrower than the cartoon suggests but continuous, unlike the potassium channel in part 4 of the
+video series, whose filter is closed except for the ions sitting in it. Dermcidin kills bacteria
+exactly this way: a hole in the membrane that lets ions leak out.
+
+The ions are **twelve zinc ions**, sitting at the contacts between the peptides. They are not
+cargo - they hold the assembly together, and the structure was crystallised from zinc acetate
+for that reason.
+
+**Non-covalent interactions (2BEG).** The carboxylate of Asp 23 pairs with the amino group of
+**Lys 28 of the *next* chain**, at about 2.5-2.7 A: chain A to chain B, B to C, C to D, D to E. It
+is an *intermolecular* salt bridge, one of the contacts that staple consecutive molecules into a
+fibril, and it is not visible at all if you look at a single chain.
+
+The strands are **parallel and in register**: all five chains run the same way, and equivalent
+Ca atoms of neighbouring chains sit 4.5 A apart - the spacing of a beta sheet. Note also what is
+*not* in the model: only residues 17-42 of the 42-residue peptide, because the N-terminal third
+has no fixed structure in the fibril.
+
+**A publication figure: the leucine zipper (1DGC).** This one is marked on the picture, not on an
+answer. What the picture should show: the two helices crossing at a shallow angle over the DNA,
+the leucines (and the valines and isoleucines with them) drawn as spheres or sticks in one colour,
+forming a single stripe down the interface, with every seventh residue in the same position - that
+is the heptad repeat, and it is why the motif is called a zipper. Looking down the coiled-coil
+axis, the side chains of one helix pack into the gaps of the other.
+
+The DNA is a 19-mer ATF/CREB site, and the basic halves of the two helices grip it in the major
+groove from opposite sides, which is where the "scissor grip" name comes from. A good figure makes
+three things readable at once: the coiled coil, the hydrophobic stripe holding it together, and
+the two arms reaching down onto the DNA.
+
+</details>
